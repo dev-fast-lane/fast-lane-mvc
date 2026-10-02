@@ -1,13 +1,8 @@
-/* ============================================================
-   Town page
-   Positions are % of the 480x270 map: x / 480, y / 270
-   ============================================================ */
-
-/* Frame that holds the map and everything on it */
 .town-frame {
-    width: min(90vw, 90vh * 496 / 286);
+    --w: min(90vw, 90vh * 496 / 286);     /* the frame's width, stored in a variable */
+    width: var(--w);
     aspect-ratio: 496 / 286;
-    padding: 1.613%;                    /* 8 px edge out of 496 */
+    padding: calc(var(--w) * 8 / 496);   /* 8 map pixels of edge, based on OUR width */
     background: url("/images/Town/town_background_wide.png") center / 100% 100% no-repeat;
     image-rendering: pixelated;
     overflow: hidden;
@@ -54,7 +49,7 @@
     align-items: center;
     justify-content: center;
     padding: 2%;
-    background-size: 97.86% 96.18%;
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     image-rendering: pixelated;

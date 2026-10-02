@@ -90,5 +90,6 @@ C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\refint\FastLane.
 C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\FastLane.pdb
 C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\FastLane.genruntimeconfig.cache
 C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\ref\FastLane.dll
-C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\compressed\922515xkpz-{0}-2dc45q4ann-2dc45q4ann.gz
-C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\compressed\8a0e1es7jw-{0}-kzubn06msk-kzubn06msk.gz
+C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\FastLane.sourcelink.json
+C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\compressed\922515xkpz-{0}-plrg7x0d02-plrg7x0d02.gz
+C:\Users\sebas\Kode\Webapplikasjoner\FastLane\obj\Debug\net10.0\compressed\8a0e1es7jw-{0}-6qzhtf0q3s-6qzhtf0q3s.gz
