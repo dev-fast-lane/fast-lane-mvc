@@ -1,0 +1,126 @@
+/* ============================================================
+   Town page
+   Positions are % of the 480x270 map: x / 480, y / 270
+   ============================================================ */
+
+/* Frame that holds the map and everything on it */
+.town-frame {
+    width: min(90vw, 90vh * 496 / 286);
+    aspect-ratio: 496 / 286;
+    padding: 1.613%;                    /* 8 px edge out of 496 */
+    background: url("/images/Town/town_background_wide.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    overflow: hidden;
+}
+
+.town {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 480 / 270;
+}
+
+/* Buildings: position comes from the inline style on each one */
+.building {
+    position: absolute;
+    display: block;
+}
+
+.building img {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+/* Highlight the building under the mouse */
+.building:hover img {
+    filter: brightness(1.15) drop-shadow(0 0 2px #ffd07f);
+}
+
+/* Clock: placed like a building, but not a link */
+.town-clock {
+    position: absolute;
+    display: block;
+    image-rendering: pixelated;
+}
+
+/* Text area over the middle panel (280x157 px at x=95, y=63) */
+.town-panel {
+    position: absolute;
+    left: 19.792%;
+    top: 23.333%;
+    width: 58.333%;
+    height: 58.148%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2%;
+    background-size: 97.86% 96.18%;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+/* Dark box behind the text */
+.panel-box {
+    background: rgba(26, 28, 44, 0.85);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.panel-box h2 {
+    color: #ffcd75;
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem 0;
+}
+
+/* Pixel-art button: the image is the button */
+.pixel-btn {
+    display: inline-block;
+    width: 108px;                   /* 36 x 16 px image, shown at 3x */
+    height: 48px;
+    margin-top: 0.5rem;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;     /* keep pixels sharp */
+}
+
+.exit-btn {
+    position: absolute;
+    right: 6%;                   /* a bit in from the right edge */
+    bottom: 0;
+    transform: translateY(25%);  /* push it half its own height down, so it straddles the border */
+    margin: 0;
+    width: 13%;                  /* size relative to the panel, so it scales with the map */
+    height: auto;
+    aspect-ratio: 36 / 16;       /* same proportions as the button image */
+}
+
+/* Swap the image for each state */
+.btn-done        { background-image: url("/images/Buttons/btn_done_normal.png"); }
+.btn-done:hover  { background-image: url("/images/Buttons/btn_done_hover.png"); }
+.btn-done:active { background-image: url("/images/Buttons/btn_done_pressed.png"); }
+
+.character {
+    position: relative;
+    width: 240px;
+    height: 384px;
+    margin: 0 auto;
+}
+
+.char-layer {
+    position: absolute;
+    inset: 0;
+    background-size: 1920px 1536px;
+    background-position: 0 0;       
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    animation: idle 1.4s steps(8) infinite;
+}
+
+@keyframes idle {
+       from { background-position: 0 0; }
+       to   { background-position: -1920px 0; }
+   }
