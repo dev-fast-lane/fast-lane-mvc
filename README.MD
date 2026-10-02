@@ -1,12 +1,18 @@
 # Devs in the Fast Lane
 
-ITPE3200 Web Applications, gruppeprosjekt (.NET 10 MVC).
+ITPE3200 Web Applications, group project. ASP.NET Core MVC on .NET 10.
 
-## Krav
+## Requirements
+
 - .NET 10 SDK
-- Node.js brukes ikke
+- Node.js is not used
 
-## Kjøre prosjektet
-    dotnet tool restore
-    dotnet ef database update --project src/FastLane.Web
-    dotnet run --project src/FastLane.Web
+## How to run
+
+```bash
+dotnet tool restore
+dotnet ef database update --project src/FastLane.Web
+dotnet run --project src/FastLane.Web
+```
+
+Open the URL shown in the terminal.
