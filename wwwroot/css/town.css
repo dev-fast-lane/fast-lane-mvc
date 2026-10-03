@@ -1,8 +1,11 @@
 .town-frame {
-    --w: min(90vw, 90vh * 496 / 286);     /* the frame's width, stored in a variable */
-    width: var(--w);
+    /* Width is limited to 90% of the viewport while preserving 496:286 ratio. */
+    --frame-width: min(90vw, calc(90vh * 496 / 286));
+
+    width: var(--frame-width);
     aspect-ratio: 496 / 286;
-    padding: calc(var(--w) * 8 / 496);   /* 8 map pixels of edge, based on OUR width */
+    box-sizing: border-box;
+    padding: calc(var(--frame-width) * 8 / 496);
     background: url("/images/Town/town_background_wide.png") center / 100% 100% no-repeat;
     image-rendering: pixelated;
     overflow: hidden;

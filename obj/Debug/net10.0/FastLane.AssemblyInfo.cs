@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FastLane")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb87d8d6ff8d4ac7b06f0c96eff2511bba6184dd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+74ea0c2e8d887b0f25016f9d5af21c6aeead1189")]
 [assembly: System.Reflection.AssemblyProductAttribute("FastLane")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FastLane")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
