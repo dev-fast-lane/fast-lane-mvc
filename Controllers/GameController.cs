@@ -1,0 +1,36 @@
+using Microsoft.AspNetCore.Mvc;
+
+namespace FastLane.Controllers;
+
+public class GameController : Controller
+{
+    private static readonly Dictionary<string, string> Buildings = new()
+    {
+        ["school_frontend"] = "Frontend School",
+        ["school_backend"] = "Backend School",
+        ["school_database"] = "Database School",
+        ["school_fullstack"] = "Full-stack Academy",
+        ["work_it_help"] = "IT Help",
+        ["work_startup"] = "Startup",
+        ["work_office_basic"] = "Office",
+        ["work_tech_corp"] = "Tech Corp",
+        ["work_job_centre"] = "Job Centre",
+        ["shop_clothes"] = "Clothes Shop",
+        ["housing_apartment_block"] = "Apartments",
+        ["housing_penthouse"] = "Penthouse",
+        ["housing_student_dorm"] = "Student Dorm",
+        ["housing_small_house"] = "Small House",
+        ["housing_tent"] = "Tent",
+    };
+    public IActionResult Building(string id)
+    {
+        if (id == null || !Buildings.ContainsKey(id))
+        {
+            return NotFound();
+        }
+
+        ViewBag.BuildingId = id;
+        ViewBag.BuildingName = Buildings[id];
+        return View();
+    }
+}
