@@ -100,22 +100,50 @@
 
 .character {
     position: relative;
-    width: 240px;
-    height: 384px;
-    margin: 0 auto;
+    height: 80%;
+    aspect-ratio: 20 / 32;
 }
 
 .char-layer {
     position: absolute;
     inset: 0;
-    background-size: 1920px 1536px;
-    background-position: 0 0;       
+    background-size: 800% 400%;
+    background-position: 0% 0%;       
     background-repeat: no-repeat;
     image-rendering: pixelated;
     animation: idle 1.4s steps(8) infinite;
 }
-
+ 
 @keyframes idle {
-       from { background-position: 0 0; }
-       to   { background-position: -1920px 0; }
-   }
+       from { background-position: 0% 0%; }
+       to   { background-position: 114.286% 0%; }
+}
+
+.map-marker {
+    position: absolute;
+    width: 2%;                           /* size on the map */
+    aspect-ratio: 1;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));   /* small shadow under it */
+    transform: translate(-50%, -50%);    /* left/top = centre of the token */
+    z-index: 10;
+}
+
+.top-layer {
+    position: absolute;
+    inset: 0;
+    background-size: 200% 100%;         /* sheet = 2 frames wide, 1 row */
+    background-position: 0% 0%;         /* frame 1: standing */
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.map-marker.walking .top-layer {
+    animation: step 0.3s steps(2) infinite;
+}
+
+@keyframes step {
+    from { background-position: 0% 0%; }
+    to   { background-position: 200% 0%; }
+}
