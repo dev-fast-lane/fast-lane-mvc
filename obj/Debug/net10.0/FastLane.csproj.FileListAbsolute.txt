@@ -190,3 +190,15 @@ C:\Users\sebas\Code\Fastlane\FastLane\obj\Debug\net10.0\ref\FastLane.dll
 C:\Users\sebas\Code\Fastlane\FastLane\obj\Debug\net10.0\compressed\svg06op4nh-{0}-yphw40i13l-yphw40i13l.gz
 C:\Users\sebas\Code\Fastlane\FastLane\obj\Debug\net10.0\compressed\8a0e1es7jw-{0}-4iaohucei3-4iaohucei3.gz
 C:\Users\sebas\Code\Fastlane\FastLane\obj\Debug\net10.0\compressed\gbt1bvltzw-{0}-ddszu3tqqm-ddszu3tqqm.gz
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.GeneratedMSBuildEditorConfig.editorconfig
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.AssemblyInfoInputs.cache
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.AssemblyInfo.cs
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.csproj.CoreCompileInputs.cache
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.MvcApplicationPartsAssemblyInfo.cache
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.RazorAssemblyInfo.cache
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.RazorAssemblyInfo.cs
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.sourcelink.json
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.dll
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\refint\FastLane.dll
+C:\School\WebProg\Better fast lane\fast-lane-mvp\obj\Debug\net10.0\FastLane.pdb

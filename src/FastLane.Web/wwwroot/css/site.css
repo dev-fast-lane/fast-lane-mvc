@@ -1,31 +1,23 @@
-html {
-  font-size: 14px;
+/* The page is just the game: dark background, no margins, game centred */
+
+/* Padding and borders count inside width/height, not added on top */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #1a1c2c;
 }
 
 body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    display: flex;
+    align-items: center;
+    /* centre vertically */
+    justify-content: center;
+    /* centre horizontally */
 }

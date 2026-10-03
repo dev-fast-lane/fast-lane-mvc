@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace FastLane.Controllers;
+namespace FastLane.Web.Controllers;
 
 public class GameController : Controller
 {

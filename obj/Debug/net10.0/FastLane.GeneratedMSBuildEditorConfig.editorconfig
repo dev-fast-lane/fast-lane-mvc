@@ -26,6 +26,10 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxBcmVhc1xJZGVudGl0eVxQYWdlc1xfVmlld1N0YXJ0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/Game/Building.cshtml]
+build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xHYW1lXEJ1aWxkaW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xIb21lXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -42,6 +46,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xTaGFyZWRcX0xvZ2luUGFydGlhbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/Shared/_Town.cshtml]
+build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xTaGFyZWRcX1Rvd24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xTaGFyZWRcX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -52,38 +60,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = c3JjXEZhc3RMYW5lLldlYlxWaWV3c1xfVmlld1N0YXJ0LmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Game/Building.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FtZVxCdWlsZGluZy5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Home/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Shared/Error.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Shared/_Layout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Shared/_Town.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ub3duLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/Shared/_ValidationScriptsPartial.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/_ViewImports.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/School/WebProg/Better fast lane/fast-lane-mvp/Views/_ViewStart.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/School/WebProg/Better fast lane/fast-lane-mvp/src/FastLane.Web/Views/Shared/_Layout.cshtml]
