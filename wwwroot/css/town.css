@@ -1,0 +1,152 @@
+.town-frame {
+    /* Width is limited to 90% of the viewport while preserving 496:286 ratio. */
+    --frame-width: min(90vw, calc(90vh * 496 / 286));
+
+    width: var(--frame-width);
+    aspect-ratio: 496 / 286;
+    box-sizing: border-box;
+    padding: calc(var(--frame-width) * 8 / 496);
+    background: url("/images/Town/town_background_wide.png") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    overflow: hidden;
+}
+
+.town {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 480 / 270;
+}
+
+/* Buildings: position comes from the inline style on each one */
+.building {
+    position: absolute;
+    display: block;
+}
+
+.building img {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+/* Highlight the building under the mouse */
+.building:hover img {
+    filter: brightness(1.15) drop-shadow(0 0 2px #ffd07f);
+}
+
+/* Clock: placed like a building, but not a link */
+.town-clock {
+    position: absolute;
+    display: block;
+    image-rendering: pixelated;
+}
+
+/* Text area over the middle panel (280x157 px at x=95, y=63) */
+.town-panel {
+    position: absolute;
+    left: 19.792%;
+    top: 23.333%;
+    width: 58.333%;
+    height: 58.148%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2%;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+/* Dark box behind the text */
+.panel-box {
+    background: rgba(26, 28, 44, 0.85);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.panel-box h2 {
+    color: #ffcd75;
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem 0;
+}
+
+/* Pixel-art button: the image is the button */
+.pixel-btn {
+    display: inline-block;
+    width: 108px;                   /* 36 x 16 px image, shown at 3x */
+    height: 48px;
+    margin-top: 0.5rem;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;     /* keep pixels sharp */
+}
+
+.exit-btn {
+    position: absolute;
+    right: 6%;                   /* a bit in from the right edge */
+    bottom: 0;
+    transform: translateY(25%);  /* push it half its own height down, so it straddles the border */
+    margin: 0;
+    width: 13%;                  /* size relative to the panel, so it scales with the map */
+    height: auto;
+    aspect-ratio: 36 / 16;       /* same proportions as the button image */
+}
+
+/* Swap the image for each state */
+.btn-done        { background-image: url("/images/Buttons/btn_done_normal.png"); }
+.btn-done:hover  { background-image: url("/images/Buttons/btn_done_hover.png"); }
+.btn-done:active { background-image: url("/images/Buttons/btn_done_pressed.png"); }
+
+.character {
+    position: relative;
+    height: 80%;
+    aspect-ratio: 20 / 32;
+}
+
+.char-layer {
+    position: absolute;
+    inset: 0;
+    background-size: 800% 400%;
+    background-position: 0% 0%;       
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    animation: idle 1.4s steps(8) infinite;
+}
+ 
+@keyframes idle {
+       from { background-position: 0% 0%; }
+       to   { background-position: 114.286% 0%; }
+}
+
+.map-marker {
+    position: absolute;
+    width: 2%;                           /* size on the map */
+    aspect-ratio: 1;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));   /* small shadow under it */
+    transform: translate(-50%, -50%);    /* left/top = centre of the token */
+    z-index: 10;
+}
+
+.top-layer {
+    position: absolute;
+    inset: 0;
+    background-size: 200% 100%;         /* sheet = 2 frames wide, 1 row */
+    background-position: 0% 0%;         /* frame 1: standing */
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.map-marker.walking .top-layer {
+    animation: step 0.3s steps(2) infinite;
+}
+
+@keyframes step {
+    from { background-position: 0% 0%; }
+    to   { background-position: 200% 0%; }
+}
