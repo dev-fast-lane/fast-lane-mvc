@@ -2,5 +2,4 @@
   <Folder Name="/src/">
     <Project Path="src/FastLane.Web/FastLane.Web.csproj" />
   </Folder>
-  <Project Path="FastLane.csproj" />
 </Solution>
