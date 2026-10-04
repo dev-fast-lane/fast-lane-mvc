@@ -1,8 +1,26 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using FastLane.Web.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
 {
+    public DbSet<Question> Questions => Set<Question>();
+    public DbSet<Player> Players => Set<Player>();
+    public DbSet<CareerProgress> CareerProgress => Set<CareerProgress>();
+    public DbSet<Submission> Submissions => Set<Submission>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        // Identity needs its own table setup, so this must run first.
+        base.OnModelCreating(builder);
+
+        // One progress row per player per career.
+        builder.Entity<CareerProgress>()
+            .HasKey(cp => new { cp.PlayerId, cp.Career });
+
+        builder.Entity<Question>()
+            .HasData(QuestionSeed.Questions);
+    }
 }
