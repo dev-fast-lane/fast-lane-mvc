@@ -18,7 +18,7 @@ FastLane.slnx            solution (only references src/FastLane.Web)
 global.json              SDK 10.0.100, rollForward latestFeature
 dotnet-tools.json        local tool dotnet-ef 10.0.12
 src/FastLane.Web/
-  Controllers/           HomeController (town front page, Error), GameController (buildings)
+  Controllers/           HomeController (town front page, Error/status codes), GameController (buildings)
   Data/                  ApplicationDbContext, Migrations/
   Models/                ErrorViewModel only (domain models not created yet)
   Views/                 Home/Index, Game/Building, Shared/_Town, _Layout, Error
@@ -83,8 +83,9 @@ What is actually implemented, versus the plan above:
 - Login/Register are unreachable from the UI: `_Layout` renders no navbar and does not
   include `_LoginPartial`. The pages exist at `/Identity/Account/Login` and `/Register`.
 - No `[Authorize]` anywhere yet; the town is open to anonymous users.
-- Error handling: `UseExceptionHandler("/Home/Error")` only outside Development;
-  no `UseStatusCodePagesWithReExecute`, so 404s show the browser default.
+- Error handling: exceptions go to `/Home/Error` outside Development (developer exception
+  page in Development); status codes (404 etc.) re-execute `/Home/Error/{code}` in all
+  environments and are logged with `LogWarning`.
 
 ## How the town UI works
 - `Views/Shared/_Town.cshtml` is the whole game screen. Both `Home/Index` and
@@ -126,33 +127,14 @@ What is actually implemented, versus the plan above:
   `images/Topdown/token_*.png` map markers. Character is hard-coded (male, blue, cap).
 - `Interiors/interior_housing_shabby_block.png` has no matching building.
 
-## Known loose ends (fix in a small, separate issue, not inside feature work)
-- `Properties/launchSettings.json` in the repo root is a leftover (port 5299) after the
-  project moved to `src/`; the real one is `src/FastLane.Web/Properties/launchSettings.json`.
-- `Views/Home/Privacy.cshtml` has no controller action.
-- `_Layout` has a fixed `<title>`; use `ViewData["Title"]` so pages get proper titles.
-- `walk.js`: `placeMarker` ignores its `angle` parameter, `route.passed` is unused, and the
-  click handler has odd indentation. `.top-layer` / `@keyframes step` in `town.css` are unused.
+## Known loose ends
 - The building list is hard-coded in the controller and view; once game data exists,
   consider a single source (e.g. a small `Buildings` class or view model).
 
 ## GitHub issues
-Several open issues overlap (#8, #10, #11, #12, #15, #16 are all "EF Core + SQLite +
-DbContext"; #9 and #14 are both "Question model"). Some use older wording that differs from
-the design above: "FastLaneDbContext" (the code uses `ApplicationDbContext`), a "Career
-enum" and "10 questions per building" (#18, #19). Follow this file: questions belong to a
-`Course` (Track + Level), and seed data means ~10 questions per course, split between
-practice and exam questions so the exam can draw 5.
-
-## Suggested order of work
-1. Domain models + DbSets (Track, Course, Question, AnswerOption, Player, Job, Enrollment,
-   Attempt, Certificate) and `Migrate()` on startup.
-2. Seeder: roles, an admin user, 3 tracks × 3 courses, questions, jobs.
-3. Navbar/login in `_Layout`, `[Authorize]`, create `Player` on first login, status bar.
-4. Admin CRUD for courses and questions (with the 2–6 options / exactly one correct rule).
-5. `IGameService`: hours/money checks, enroll, practice, exam, certificate, unlock rules.
-6. School page inside the school buildings; job centre + work shifts; end week; history.
-7. Error pages (status codes) and logging pass.
+Duplicates were merged on 2026-10-04: #16 (database setup), #17 (question model + admin
+CRUD) and #19 (seed data) are the issues to work from. Questions belong to a `Course`
+(Track + Level); there is no `Career` enum and no `FastLaneDbContext`.
 
 ## Conventions
 - Business logic lives in Services (registered with DI), not in controllers.

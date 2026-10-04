@@ -29,6 +29,9 @@ else
     app.UseHsts();
 }
 
+// Show our own error page for 404 and other error status codes
+app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
