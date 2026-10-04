@@ -19,8 +19,9 @@ global.json              SDK 10.0.100, rollForward latestFeature
 dotnet-tools.json        local tool dotnet-ef 10.0.12
 src/FastLane.Web/
   Controllers/           HomeController (town front page, Error/status codes), GameController (buildings)
-  Data/                  ApplicationDbContext, Migrations/
-  Models/                ErrorViewModel only (domain models not created yet)
+  Data/                  ApplicationDbContext, DatabaseSeeder, Migrations/
+  Data/Seed/Courses/     one JSON file per course with its questions (seed data)
+  Models/                Track, Course, CourseLevel, Question, AnswerOption, QuestionRules
   Views/                 Home/Index, Game/Building, Shared/_Town, _Layout, Error
   Areas/Identity/        only _ViewStart (default Identity UI from the NuGet package)
   wwwroot/css/town.css   town map, panel, pixel buttons, character, marker
@@ -72,13 +73,24 @@ What is actually implemented, versus the plan above:
 - Building page: same town map, centre panel shows the interior image + building name and
   a "Done" button back to the town. No game content inside buildings yet.
 
-**Not done yet** (despite what earlier notes said)
-- **Track and Course do not exist.** `20261002123508_AddCourses` has empty `Up/Down`,
-  `ApplicationDbContext` has no `DbSet`s and the model snapshot only has Identity tables.
-  Add the entity classes + DbSets first, then (when asked) a real migration. The empty
-  migration can stay; it is harmless.
-- No roles or admin user are seeded; no `Migrate()` on startup; no seed data.
-- No services, view models, admin CRUD, practice/exam, jobs, end week or attempt history.
+- Models `Track`, `Course`, `Question`, `AnswerOption` with DbSets and unique indexes
+  (Track.Name, Course TrackId+Level). `QuestionRules` holds the 2-6 options / exactly one
+  correct rule, used by the seeder and meant for the admin form too.
+- `DatabaseSeeder` (called in `Program.cs` after `Build()`) reads
+  `Data/Seed/Courses/*.json` from the content root when the Courses table is empty.
+  Invalid files/questions are skipped with `LogError`. Only `frontend-junior.json` exists
+  (12 practice + 8 exam questions); the other 8 courses still need files.
+  `dotnet ef` stops at `Build()`, so the seeder does not run during migrations.
+
+**Not done yet**
+- **No migration for the new models yet.** `20261002123508_AddCourses` has empty `Up/Down`
+  and the snapshot only has Identity tables. Someone with the SDK must run
+  `dotnet ef migrations add AddCoursesAndQuestions` (the name `AddCourses` is taken).
+  Until then the seeder logs an error and the app starts without courses.
+- No roles or admin user are seeded; no `Migrate()` on startup.
+- No Player/Job/Enrollment/Attempt/Certificate models, services, view models, admin CRUD,
+  practice/exam, jobs, end week or attempt history.
+- Answer option order is stored as in the JSON; shuffle when displaying.
 - No status bar (money / week / hours).
 - Login/Register are unreachable from the UI: `_Layout` renders no navbar and does not
   include `_LoginPartial`. The pages exist at `/Identity/Account/Login` and `/Register`.
