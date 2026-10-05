@@ -6,73 +6,15 @@
 <div class="town-frame">
     <div class="town" data-current="@buildingId">
     
-        <!-- Schools -->
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="school_frontend"
-           title="Frontend School" style="left: 60.104%; top: -5.556%; width: 15%;">
-            <img src="~/images/Buildings/school_frontend.png" alt="Frontend School" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="school_backend"
-           title="Backend School" style="left: 5.625%; top: 28.889%; width: 15%;">
-            <img src="~/images/Buildings/school_backend.png" alt="Backend School" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="school_database"
-           title="Database School" style="left: 24.375%; top: -3.704%; width: 15%;">
-            <img src="~/images/Buildings/school_database.png" alt="Database School" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="school_fullstack"
-           title="Full-stack Academy" style="left: 78.333%; top: -8.148%; width: 20%;">
-            <img src="~/images/Buildings/school_fullstack.png" alt="Full-stack Academy" />
-        </a>
-
-        <!-- Work -->
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="work_it_help" title="IT Help"
-           style="left: 12.917%; top: 1.852%; width: 10%;">
-            <img src="~/images/Buildings/work_it_help.png" alt="IT Help" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="work_startup" title="Startup"
-           style="left: 42.292%; top: -1.852%; width: 13.333%;">
-            <img src="~/images/Buildings/work_startup.png" alt="Startup" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="work_office_basic" title="Office"
-           style="left: 0.208%; top: 51.111%; width: 11.667%;">
-            <img src="~/images/Buildings/work_office_basic.png" alt="Office" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="work_tech_corp" title="Tech Corp"
-           style="left: 77.708%; top: 31.111%; width: 11.667%;">
-            <img src="~/images/Buildings/work_tech_corp.png" alt="Tech Corp" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="work_job_centre"
-           title="Job Centre" style="left: 26.25%; top: 75.556%; width: 13.333%;">
-            <img src="~/images/Buildings/work_job_centre.png" alt="Job Centre" />
-        </a>
-
-        <!-- Shops -->
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="shop_clothes" title="Clothes Shop"
-           style="left: 5.625%; top: 73.704%; width: 13.333%;">
-            <img src="~/images/Buildings/shop_clothes.png" alt="Clothes Shop" />
-        </a>
-
-        <!-- Housing -->
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="housing_apartment_block"
-           title="Apartments" style="left: 0.625%; top: 2.222%; width: 11.667%;">
-            <img src="~/images/Buildings/housing_apartment_block.png" alt="Apartments" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="housing_penthouse"
-           title="Penthouse" style="left: 88.542%; top: 19.259%; width: 10%;">
-            <img src="~/images/Buildings/housing_penthouse.png" alt="Penthouse" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="housing_student_dorm"
-           title="Student Dorm" style="left: 84.792%; top: 69.259%; width: 11.667%;">
-            <img src="~/images/Buildings/housing_student_dorm.png" alt="Student Dorm" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="housing_small_house"
-           title="Small House" style="left: 57.708%; top: 79.259%; width: 10%;">
-            <img src="~/images/Buildings/housing_small_house.png" alt="Small House" />
-        </a>
-        <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="housing_tent" title="Tent"
-           style="left: 73.75%; top: 84.667%; width: 8.333%;">
-            <img src="~/images/Buildings/housing_tent.png" alt="Tent" />
-        </a>
+        <!-- Buildings: list and positions come from Models/Buildings.cs -->
+        @foreach (var building in Buildings.All)
+        {
+            <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="@building.Id"
+               title="@building.Name"
+               style="@FormattableString.Invariant($"left: {building.Left}%; top: {building.Top}%; width: {building.Width}%;")">
+                <img src="@Url.Content($"~/images/Buildings/{building.Id}.png")" alt="@building.Name" />
+            </a>
+        }
 
         <!-- Clock (not clickable) -->
         <img src="~/images/Clock/clock_00.png" class="town-clock" alt="Clock"

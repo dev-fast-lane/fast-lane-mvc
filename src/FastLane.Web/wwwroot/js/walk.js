@@ -17,7 +17,7 @@ function currentLocation() {
 
 // ------------------------------------------------------------ helpers
 // Map positions are in %, but % of width and % of height are not the same length.
-// Convert to map pixels (480 x 270) when we need real distances or angles.
+// Convert to map pixels (480 x 270) when we need real distances.
 function toPx(p) { return [p[0] * 4.8, p[1] * 2.7]; }
 
 function distance(a, b) {
@@ -31,16 +31,10 @@ function pathLength(points) {
     return total;
 }
 
-// Place the marker at a point and turn it to face an angle (0 = up)
-function placeMarker(point, angle) {
+// Place the marker at a point on the map
+function placeMarker(point) {
     marker.style.left = point[0] + "%";
     marker.style.top = point[1] + "%";
-}
-
-// The angle (in degrees) to walk from a to b. The sprite faces up, so up = 0.
-function angleBetween(a, b) {
-    const [ax, ay] = toPx(a), [bx, by] = toPx(b);
-    return Math.atan2(by - ay, bx - ax) * 180 / Math.PI + 90;
 }
 
 // ------------------------------------------------------------ build the route
@@ -55,37 +49,20 @@ function ringPart(i, j, step) {
     return points;
 }
 
-// How many buildings are on the ring between index i and j (walking in direction step)
-function buildingsBetween(i, j, step) {
-    const n = ROAD.ring.length;
-    let count = 0;
-    for (const stop of Object.values(ROAD.stops)) {
-        // distance along the ring from i to this stop, and from i to j
-        const toStop = ((stop.ring - i) * step + n) % n;
-        const toEnd = ((j - i) * step + n) % n;
-        if (toStop > 0 && toStop < toEnd) count++;
-    }
-    return count;
-}
-
 // Full route: out of the start door, around the ring the short way, in to the target door
 function makeRoute(from, to) {
     const a = ROAD.stops[from], b = ROAD.stops[to];
     const forward = ringPart(a.ring, b.ring, +1);
     const backward = ringPart(a.ring, b.ring, -1);
-    const useForward = pathLength(forward) <= pathLength(backward);
-    const ring = useForward ? forward : backward;
-    const passed = buildingsBetween(a.ring, b.ring, useForward ? +1 : -1);
+    const ring = pathLength(forward) <= pathLength(backward) ? forward : backward;
 
-    const points = [...a.spur, ...ring.slice(1), ...[...b.spur].reverse().slice(1)];
-    return { points, passed };
+    return [...a.spur, ...ring.slice(1), ...[...b.spur].reverse().slice(1)];
 }
 
 // ------------------------------------------------------------ walk
 function walk(points, durationMs, onArrive) {
     const total = pathLength(points);
     const start = performance.now();
-    marker.classList.add("walking");
 
     function frame(now) {
         const t = Math.min((now - start) / durationMs, 1);  // 0 -> 1 over the whole walk
@@ -98,24 +75,23 @@ function walk(points, durationMs, onArrive) {
                 const f = seg === 0 ? 1 : Math.min(left / seg, 1);
                 const a = points[i - 1], b = points[i];
                 const here = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-                placeMarker(here, angleBetween(a, b));
+                placeMarker(here);
                 break;
             }
             left -= seg;
         }
 
         if (t < 1) requestAnimationFrame(frame);
-        else { marker.classList.remove("walking"); onArrive(); }
+        else onArrive();
     }
     requestAnimationFrame(frame);
 }
 
 // ------------------------------------------------------------ start
-// Put the marker at the door of where we are now, facing down the side road
+// Put the marker at the door of where we are now
 const here = currentLocation();
 sessionStorage.setItem("fastlane-location", here);
-const door = ROAD.stops[here].spur;
-placeMarker(door[0], angleBetween(door[1], door[0]));
+placeMarker(ROAD.stops[here].spur[0]);
 
 // Clicking a building: walk there first, then open it
 document.querySelectorAll(".building").forEach(link => {
@@ -128,9 +104,9 @@ document.querySelectorAll(".building").forEach(link => {
         if (!ROAD.stops[target] || target === from) { window.location.href = link.href; return; }
 
         const route = makeRoute(from, target);
-        const seconds = pathLength(route.points) / SPEED;   // same speed everywhere: time = distance / speed
-            walking = true;
-            walk(route.points, seconds * 1000, () => {
+        const seconds = pathLength(route) / SPEED;   // same speed everywhere: time = distance / speed
+        walking = true;
+        walk(route, seconds * 1000, () => {
             sessionStorage.setItem("fastlane-location", target);
             window.location.href = link.href;
         });
