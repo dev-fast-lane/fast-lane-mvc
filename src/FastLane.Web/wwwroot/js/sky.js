@@ -26,7 +26,7 @@
         banner:  { img: "plane_banner.png", w: 71, h: 11, frames: 2, flap: 0.08, scale: 2, speed: [30, 40],  shadow: 8, rightOnly: true },
         // Rare special event: a bearded fairy in shorts with a star wand, slow and wobbly.
         // Drawn standing up, so it stays upright instead of turning and tilting like the rest.
-        fairy: { img: "oddity_fairy.png", w: 34, h: 34, frames: 2, flap: 0.4, scale: 1.25, speed: [15, 22], shadow: 5, bob: 4, upright: true }
+        fairy: { img: "oddity_fairy.png", w: 25, h: 25, frames: 2, flap: 0.4, scale: 1.25, speed: [15, 22], shadow: 5, bob: 4, upright: true }
     };
     const BIRDS = ["dark", "gull", "sparrow"];
     const PLANES = ["prop", "jet", "banner"];
