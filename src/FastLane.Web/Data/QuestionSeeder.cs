@@ -6,9 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Data;
 
-// Reads Data/Seed/Questions/*.json at startup and adds the questions for every
-// Career + Rank that has none in the database yet. Existing questions are never
-// changed, so edits made by an admin are kept.
 public class QuestionSeeder(
     ApplicationDbContext db,
     IWebHostEnvironment environment,
