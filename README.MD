@@ -31,6 +31,12 @@ dotnet ef database update --project src/FastLane.Web --startup-project src/FastL
 dotnet run --project src/FastLane.Web
 ```
 
+To start the application with hot reload while developing, run:
+
+```powershell
+dotnet watch --project .\src\FastLane.Web run
+```
+
 Open the URL printed in the terminal. The HTTP development URL is normally:
 
 ```text

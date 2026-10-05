@@ -1,0 +1,22 @@
+{
+  "career": "Frontend",
+  "rank": "Junior",
+  "questions": [
+    {
+      "text": "What does CSS stand for?",
+      "codeSnippet": null,
+      "options": ["Cascading Style Sheets", "Computer Style System", "Creative Sheet Styles"],
+      "correctIndex": 0,
+      "explanation": "CSS means Cascading Style Sheets.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which tag makes a link?",
+      "codeSnippet": null,
+      "options": ["<link>", "<a>"],
+      "correctIndex": 5,
+      "explanation": "The <a> tag creates a hyperlink.",
+      "isExamQuestion": false
+    }
+  ]
+}
