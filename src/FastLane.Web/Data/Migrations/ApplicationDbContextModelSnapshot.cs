@@ -17,6 +17,49 @@ namespace FastLane.Web.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
 
+            modelBuilder.Entity("FastLane.Web.Models.Attempt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CurrentIndex")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsExam")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsFinished")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Passed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("INTEGER");
+
+                    b.PrimitiveCollection<string>("QuestionIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Week")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("PlayerId");
+
+                    b.ToTable("Attempts");
+                });
+
             modelBuilder.Entity("FastLane.Web.Models.CareerProgress", b =>
                 {
                     b.Property<int>("PlayerId")
@@ -36,10 +79,128 @@ namespace FastLane.Web.Data.Migrations
                     b.ToTable("CareerProgress");
                 });
 
+            modelBuilder.Entity("FastLane.Web.Models.Certificate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Week")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("PlayerId", "CourseId")
+                        .IsUnique();
+
+                    b.ToTable("Certificates");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Course", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Career")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Fee")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Career", "Level")
+                        .IsUnique();
+
+                    b.ToTable("Courses");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Enrollment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CorrectPracticeAnswers")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Week")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("PlayerId", "CourseId")
+                        .IsUnique();
+
+                    b.ToTable("Enrollments");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Job", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BuildingId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RequiredCertificates")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RequiredLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Wage")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Jobs");
+                });
+
             modelBuilder.Entity("FastLane.Web.Models.Player", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HoursLeft")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("JobId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Money")
@@ -55,7 +216,19 @@ namespace FastLane.Web.Data.Migrations
                     b.Property<int>("Streak")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Week")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("JobId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Players");
                 });
@@ -79,6 +252,9 @@ namespace FastLane.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsExamQuestion")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Level")
                         .HasColumnType("INTEGER");
 
@@ -93,39 +269,6 @@ namespace FastLane.Web.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Questions");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Career = 0,
-                            CorrectIndex = 2,
-                            Explanation = "<h1> er hovedoverskriften. <head> inneholder metadata, og <header> er en del av siden.",
-                            Level = 0,
-                            Options = "[\"\\u003Ch6\\u003E\",\"\\u003Chead\\u003E\",\"\\u003Ch1\\u003E\",\"\\u003Cheader\\u003E\"]",
-                            Text = "Hvilket HTML-element brukes for den største overskriften?"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Career = 1,
-                            CodeSnippet = "int Sum(int n)\n{\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    return total;\n}",
-                            CorrectIndex = 2,
-                            Explanation = "Løkken legger sammen 1 + 2 + 3, som blir 6.",
-                            Level = 0,
-                            Options = "[\"3\",\"5\",\"6\",\"0\"]",
-                            Text = "Hva returnerer metoden for Sum(3)?"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Career = 2,
-                            CorrectIndex = 1,
-                            Explanation = "SELECT henter rader, for eksempel SELECT * FROM Players.",
-                            Level = 0,
-                            Options = "[\"GET\",\"SELECT\",\"READ\",\"FETCH\"]",
-                            Text = "Hvilket SQL-nøkkelord brukes for å hente data fra en tabell?"
-                        });
                 });
 
             modelBuilder.Entity("FastLane.Web.Models.Submission", b =>
@@ -357,6 +500,25 @@ namespace FastLane.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("FastLane.Web.Models.Attempt", b =>
+                {
+                    b.HasOne("FastLane.Web.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FastLane.Web.Models.Player", "Player")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Player");
+                });
+
             modelBuilder.Entity("FastLane.Web.Models.CareerProgress", b =>
                 {
                     b.HasOne("FastLane.Web.Models.Player", "Player")
@@ -366,6 +528,60 @@ namespace FastLane.Web.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Certificate", b =>
+                {
+                    b.HasOne("FastLane.Web.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FastLane.Web.Models.Player", "Player")
+                        .WithMany("Certificates")
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Enrollment", b =>
+                {
+                    b.HasOne("FastLane.Web.Models.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FastLane.Web.Models.Player", "Player")
+                        .WithMany("Enrollments")
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.Player", b =>
+                {
+                    b.HasOne("FastLane.Web.Models.Job", "Job")
+                        .WithMany()
+                        .HasForeignKey("JobId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithOne()
+                        .HasForeignKey("FastLane.Web.Models.Player", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Job");
                 });
 
             modelBuilder.Entity("FastLane.Web.Models.Submission", b =>
@@ -441,6 +657,10 @@ namespace FastLane.Web.Data.Migrations
             modelBuilder.Entity("FastLane.Web.Models.Player", b =>
                 {
                     b.Navigation("CareerProgress");
+
+                    b.Navigation("Certificates");
+
+                    b.Navigation("Enrollments");
 
                     b.Navigation("Submissions");
                 });

@@ -1,0 +1,143 @@
+{
+  "career": "Frontend",
+  "level": "Mid",
+  "title": "JavaScript & the DOM",
+  "description": "Make pages interactive: variables, functions, events, the DOM and talking to a server with fetch.",
+  "fee": 100,
+  "questions": [
+    {
+      "text": "Which keyword declares a variable that cannot be reassigned?",
+      "options": [
+        "var",
+        "let",
+        "const",
+        "static"
+      ],
+      "correctIndex": 2,
+      "explanation": "const creates a binding that cannot be reassigned. let and var can be reassigned, and static is not used for variables in JavaScript.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does document.querySelector(\".card\") return?",
+      "options": [
+        "All elements with class card",
+        "The first element with class card",
+        "The element with id card",
+        "A list of class names"
+      ],
+      "correctIndex": 1,
+      "explanation": "querySelector returns the first matching element (or null). querySelectorAll returns all matches.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which method attaches a click handler to an element?",
+      "options": [
+        "element.onClick()",
+        "element.addEventListener(\"click\", handler)",
+        "element.attach(\"click\", handler)",
+        "element.listen(\"click\")"
+      ],
+      "correctIndex": 1,
+      "explanation": "addEventListener registers a handler for an event type. The other method names do not exist on DOM elements.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is the result of this expression?",
+      "codeSnippet": "\"5\" + 5",
+      "options": [
+        "\"55\"",
+        "10",
+        "NaN",
+        "TypeError"
+      ],
+      "correctIndex": 0,
+      "explanation": "When one operand of + is a string, JavaScript converts the other to a string and concatenates, giving \"55\".",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which comparison checks both value and type?",
+      "options": [
+        "=",
+        "==",
+        "===",
+        "=>"
+      ],
+      "correctIndex": 2,
+      "explanation": "=== is strict equality and does not convert types. == converts types first, = assigns and => defines an arrow function.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does fetch() return?",
+      "options": [
+        "The response body as text",
+        "A Promise",
+        "An XMLHttpRequest",
+        "Nothing, it uses a callback"
+      ],
+      "correctIndex": 1,
+      "explanation": "fetch returns a Promise that resolves to a Response object. You then call response.json() or response.text().",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is logged?",
+      "codeSnippet": "const nums = [1, 2, 3];\nconsole.log(nums.map(n => n * 2));",
+      "options": [
+        "[1, 2, 3]",
+        "[2, 4, 6]",
+        "6",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "explanation": "map creates a new array by calling the function on every element, so each number is doubled.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which property changes the text of an element without parsing HTML?",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "outerHTML",
+        "value"
+      ],
+      "correctIndex": 1,
+      "explanation": "textContent sets plain text, which is also safer against script injection than innerHTML.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does event.preventDefault() do in a form submit handler?",
+      "options": [
+        "Stops the normal form submission",
+        "Deletes the form",
+        "Stops all other scripts",
+        "Clears the input fields"
+      ],
+      "correctIndex": 0,
+      "explanation": "preventDefault cancels the browser's default action, here the normal form submission and page load.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which keyword waits for a Promise inside an async function?",
+      "options": [
+        "yield",
+        "then",
+        "await",
+        "defer"
+      ],
+      "correctIndex": 2,
+      "explanation": "await pauses the async function until the Promise settles. then is a method, not a keyword.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What is the value of typeof null?",
+      "options": [
+        "\"null\"",
+        "\"undefined\"",
+        "\"object\"",
+        "\"number\""
+      ],
+      "correctIndex": 2,
+      "explanation": "typeof null is \"object\". It is a well-known historical quirk in JavaScript.",
+      "isExamQuestion": true
+    }
+  ]
+}

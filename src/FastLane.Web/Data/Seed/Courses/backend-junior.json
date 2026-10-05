@@ -1,0 +1,145 @@
+{
+  "career": "Backend",
+  "level": "Junior",
+  "title": "C# Fundamentals",
+  "description": "Learn the language of the server: types, variables, conditions, loops, methods and classes in C#.",
+  "fee": 50,
+  "questions": [
+    {
+      "text": "What does the method return for Sum(3)?",
+      "codeSnippet": "int Sum(int n)\n{\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    return total;\n}",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanation": "The loop adds 1 + 2 + 3, which is 6.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which type stores whole numbers in C#?",
+      "options": [
+        "string",
+        "int",
+        "bool",
+        "double"
+      ],
+      "correctIndex": 1,
+      "explanation": "int stores 32-bit whole numbers. double stores decimal numbers, bool true/false and string text.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is printed?",
+      "codeSnippet": "int x = 12;\nif (x > 10)\n    Console.WriteLine(\"Big\");\nelse\n    Console.WriteLine(\"Small\");",
+      "options": [
+        "Small",
+        "Big",
+        "Nothing",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "explanation": "x is 12, which is greater than 10, so the if branch runs and prints Big.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which keyword creates a new object from a class?",
+      "options": [
+        "new",
+        "create",
+        "make",
+        "this"
+      ],
+      "correctIndex": 0,
+      "explanation": "new allocates an object and calls its constructor, for example new Player().",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does the ? in string? mean (with nullable reference types on)?",
+      "options": [
+        "The string is optional in JSON",
+        "The variable may be null",
+        "The string is empty",
+        "It is a generic type"
+      ],
+      "correctIndex": 1,
+      "explanation": "string? tells the compiler that null is an allowed value, so it can warn you about missing null checks.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which loop always runs its body at least once?",
+      "options": [
+        "for",
+        "while",
+        "do-while",
+        "foreach"
+      ],
+      "correctIndex": 2,
+      "explanation": "do-while checks the condition after the body, so the body runs at least once.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is the value of result?",
+      "codeSnippet": "int result = 5 / 2;",
+      "options": [
+        "2",
+        "2.5",
+        "3",
+        "An error"
+      ],
+      "correctIndex": 0,
+      "explanation": "Both operands are int, so integer division is used and the fraction is dropped: 5 / 2 = 2.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which access modifier makes a member visible only inside its own class?",
+      "options": [
+        "public",
+        "internal",
+        "protected",
+        "private"
+      ],
+      "correctIndex": 3,
+      "explanation": "private members are only accessible inside the class that declares them.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does this print?",
+      "codeSnippet": "int[] scores = { 4, 7, 9 };\nConsole.WriteLine(scores.Length);",
+      "options": [
+        "0",
+        "3",
+        "4",
+        "An IndexOutOfRangeException"
+      ],
+      "correctIndex": 1,
+      "explanation": "Length is the number of elements in the array, which is 3.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which collection should you use for a list that grows as you add items?",
+      "options": [
+        "int[]",
+        "List<int>",
+        "string",
+        "enum"
+      ],
+      "correctIndex": 1,
+      "explanation": "List<T> resizes automatically. Arrays have a fixed length set when they are created.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What is a property in C#?",
+      "options": [
+        "A file setting",
+        "A member with get/set accessors",
+        "A local variable",
+        "A namespace"
+      ],
+      "correctIndex": 1,
+      "explanation": "A property looks like a field from the outside but uses get and set accessors, for example public int Money { get; set; }.",
+      "isExamQuestion": true
+    }
+  ]
+}
