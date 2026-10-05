@@ -86,3 +86,5 @@ to a file, delete `app.db` and start the app again.
 
 - The questions in `Data/Seed/Questions` were drafted with help from Claude
   (Anthropic) and must be reviewed by the group.
+- `wwwroot/js/sky.js` (birds and planes over the map) and the sprites in
+  `wwwroot/images/Sky` were made with help from Claude (Anthropic).
