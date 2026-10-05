@@ -1,0 +1,29 @@
+@model AttemptViewModel
+@* Summary when a practice session or exam is finished *@
+
+<p class="attempt-info">@(Model.IsExam ? "Exam" : "Practice") - @Model.CourseTitle</p>
+<p class="question-text">You got @Model.Score of @Model.QuestionCount right.</p>
+
+@if (!Model.IsExam)
+{
+    var progress = Math.Min(Model.CorrectPracticeAnswers, GameRules.PracticeAnswersForExam);
+    <p>Practice progress: @progress/@GameRules.PracticeAnswersForExam correct answers.</p>
+    @if (progress >= GameRules.PracticeAnswersForExam)
+    {
+        <p class="feedback correct">The exam is unlocked!</p>
+    }
+}
+else if (Model.Passed)
+{
+    <p class="feedback correct">You passed and earned the @Model.Level @Model.CourseTitle certificate!</p>
+}
+else
+{
+    <p class="feedback wrong">
+        You needed @GameRules.ExamPassScore correct to pass. A retake costs
+        @GameRules.RetakeFeePercent% of the fee and @GameRules.ExamHours hours.
+    </p>
+}
+
+<a asp-controller="Game" asp-action="Building" asp-route-id="@Model.SchoolId" class="pixel-btn btn-back"
+   aria-label="Back to the school"></a>

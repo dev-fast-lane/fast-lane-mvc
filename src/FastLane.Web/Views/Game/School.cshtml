@@ -1,0 +1,60 @@
+@model SchoolViewModel
+@* A school: Junior, Mid and Senior course for one career *@
+
+<div class="course-list">
+    @foreach (var course in Model.Courses)
+    {
+        <div class="course-card @(course.State == CourseState.Locked ? "locked" : "")">
+            <p class="course-title"><span class="course-level">@course.Level</span> @course.Title</p>
+            <p class="course-desc">@course.Description</p>
+
+            @if (course.State == CourseState.Locked)
+            {
+                <p class="course-status">Locked: pass @(course.Level - 1) first.</p>
+            }
+            else if (course.State == CourseState.NotEnrolled)
+            {
+                <form asp-controller="School" asp-action="Enroll" method="post" class="course-actions">
+                    <input type="hidden" name="courseId" value="@course.CourseId" />
+                    <span>Fee: $@course.Fee</span>
+                    <button type="submit" class="pixel-btn btn-pay" title="Enroll for $@course.Fee"
+                            aria-label="Enroll for $@course.Fee" disabled="@(Model.Money < course.Fee)"></button>
+                </form>
+            }
+            else if (course.State == CourseState.Certified)
+            {
+                <p class="course-status certified">Certified &#10003;</p>
+            }
+            else
+            {
+                var examReady = course.State == CourseState.ExamUnlocked;
+                var examTitle = !examReady ? "Locked until you have enough correct practice answers"
+                    : course.IsRetake ? $"Retake the exam ({GameRules.ExamHours} h, ${course.ExamFee})"
+                    : $"Take the exam ({GameRules.ExamHours} h)";
+                <p class="course-status">
+                    Practice: @Math.Min(course.CorrectPracticeAnswers, GameRules.PracticeAnswersForExam)/@GameRules.PracticeAnswersForExam correct
+                    @(examReady ? "- exam unlocked!" : "")
+                </p>
+                <div class="course-actions">
+                    <form asp-controller="School" asp-action="Practice" method="post">
+                        <input type="hidden" name="courseId" value="@course.CourseId" />
+                        <button type="submit" class="pixel-btn btn-study"
+                                title="Practise @GameRules.QuestionsPerSession questions (@GameRules.PracticeHours h)"
+                                aria-label="Practise (@GameRules.PracticeHours hours)"
+                                disabled="@(Model.HoursLeft < GameRules.PracticeHours)"></button>
+                    </form>
+                    <form asp-controller="School" asp-action="Exam" method="post">
+                        <input type="hidden" name="courseId" value="@course.CourseId" />
+                        <button type="submit" class="pixel-btn btn-exam"
+                                title="@examTitle" aria-label="@examTitle"
+                                disabled="@(!examReady || Model.HoursLeft < GameRules.ExamHours || Model.Money < course.ExamFee)"></button>
+                    </form>
+                </div>
+                @if (examReady && course.IsRetake)
+                {
+                    <p class="course-status">Retake costs $@course.ExamFee and @GameRules.ExamHours hours.</p>
+                }
+            }
+        </div>
+    }
+</div>

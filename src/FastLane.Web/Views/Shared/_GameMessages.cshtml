@@ -1,0 +1,9 @@
+@* Result of the last action, set in TempData by the controllers *@
+@if (TempData["Error"] is string error)
+{
+    <p class="game-message game-error" role="alert">@error</p>
+}
+@if (TempData["Message"] is string message)
+{
+    <p class="game-message" role="status">@message</p>
+}

@@ -1,0 +1,31 @@
+@model JobCentreViewModel
+@* Lists every job and lets the player apply when they have the certificates *@
+
+<p>Your job: <strong>@(Model.CurrentJobTitle ?? "none")</strong></p>
+
+<div class="job-list">
+    @foreach (var job in Model.Jobs)
+    {
+        <div class="job-row @(job.IsEligible ? "" : "locked")">
+            <div>
+                <p class="course-title">@job.Title <span class="job-place">at @job.Workplace</span></p>
+                <p class="course-desc">
+                    $@job.Wage per @GameRules.ShiftHours-hour shift.
+                    Needs @job.RequiredCertificates @job.RequiredLevel+ certificate@(job.RequiredCertificates > 1 ? "s" : "").
+                </p>
+            </div>
+            @if (job.IsCurrentJob)
+            {
+                <span class="course-status certified">Your job</span>
+            }
+            else
+            {
+                <form asp-action="ApplyForJob" method="post">
+                    <input type="hidden" name="jobId" value="@job.Id" />
+                    <button type="submit" class="pixel-btn btn-apply" title="Apply for @job.Title"
+                            aria-label="Apply for @job.Title" disabled="@(!job.IsEligible)"></button>
+                </form>
+            }
+        </div>
+    }
+</div>

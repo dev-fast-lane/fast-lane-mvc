@@ -1,0 +1,8 @@
+@model int
+@* The tent is the player's home, where the week ends *@
+
+<p>It is week <strong>@Model</strong>.</p>
+<p>Go to sleep to end the week and start the next one with @GameRules.HoursPerWeek hours.</p>
+<form asp-action="EndWeek" method="post">
+    <button type="submit" class="pixel-btn btn-sleep" title="End the week" aria-label="Sleep and end the week"></button>
+</form>

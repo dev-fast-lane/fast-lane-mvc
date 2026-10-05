@@ -1,8 +1,31 @@
+@inject FastLane.Web.Services.IPlayerService Players
 @{
-    // Set by GameController when inside a building; null on the front page
+    // Layout for the whole game screen. Views rendered with it fill the middle panel.
+    Layout = "_Layout";
+
+    // Set by the controller when inside a building; null on the front page
     var buildingId = ViewBag.BuildingId as string;
     var buildingName = ViewBag.BuildingName as string;
+
+    // Null when nobody is logged in or the player has not entered a building yet
+    var status = await Players.GetStatusAsync(User);
 }
+<div class="game">
+<div class="status-bar">
+    @if (status != null)
+    {
+        <span>Week <strong>@status.Week</strong></span>
+        <span>Money <strong>$@status.Money</strong></span>
+        <span>Hours <strong>@status.HoursLeft/@status.HoursPerWeek</strong></span>
+        <span>Job <strong>@(status.JobTitle ?? "none")</strong></span>
+    }
+    else
+    {
+        <span>Click a building to start playing.</span>
+    }
+    <partial name="_LoginPartial" />
+</div>
+
 <div class="town-frame">
     <div class="town" data-current="@buildingId">
     
@@ -74,8 +97,9 @@
             <img src="~/images/Buildings/housing_tent.png" alt="Tent" />
         </a>
 
-        <!-- Clock (not clickable) -->
-        <img src="~/images/Clock/clock_00.png" class="town-clock" alt="Clock"
+        <!-- Clock (not clickable): shows how much of the week is used -->
+        <img src="@Url.Content($"~/images/Clock/clock_{(status?.ClockFrame ?? 0):00}.png")" class="town-clock"
+             alt="@(status != null ? $"{status.HoursLeft} hours left this week" : "Clock")"
              style="left: 44.062%; top: 84.352%; width: 10%;" />
 
         <!-- Middle panel -->
@@ -94,6 +118,8 @@
             {
                 <div class="panel-box">
                     <h2>@buildingName</h2>
+                    <partial name="_GameMessages" />
+                    @RenderBody()
                 </div>
                 <a asp-controller="Home" asp-action="Index" class="pixel-btn btn-done exit-btn"
                    aria-label="Exit building"></a>
@@ -103,6 +129,12 @@
         <div class="map-marker" style="background-image: url('/images/Topdown/token_cap.png')"></div>
     </div>
 </div>
+</div>
+@if (buildingId == null)
+{
+    // The front page has no panel content
+    IgnoreBody();
+}
 
 <script src="~/js/road.js"></script>
 <script src="~/js/walk.js"></script>

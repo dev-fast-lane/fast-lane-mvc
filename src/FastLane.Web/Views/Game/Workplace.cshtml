@@ -1,0 +1,22 @@
+@model WorkplaceViewModel
+@* A workplace: work a shift here if this is where your job is *@
+
+@if (Model.JobTitle == null)
+{
+    <p>Nobody is hiring here right now.</p>
+}
+else if (Model.WorksHere)
+{
+    <p>You work here as <strong>@Model.JobTitle</strong>.</p>
+    <p>A shift takes @GameRules.ShiftHours hours and pays $@Model.Wage.</p>
+    <form asp-action="Work" method="post">
+        <input type="hidden" name="buildingId" value="@Model.BuildingId" />
+        <button type="submit" class="pixel-btn btn-work" title="Work a shift (@GameRules.ShiftHours h)"
+                aria-label="Work a shift" disabled="@(Model.HoursLeft < GameRules.ShiftHours)"></button>
+    </form>
+}
+else
+{
+    <p>They are looking for a <strong>@Model.JobTitle</strong> ($@Model.Wage per shift).</p>
+    <p>Apply at the Job Centre.</p>
+}
