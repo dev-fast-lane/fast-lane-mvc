@@ -79,12 +79,12 @@ namespace FastLane.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Level")
-                        .HasColumnType("INTEGER");
-
                     b.PrimitiveCollection<string>("Options")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Text")
                         .IsRequired()
@@ -101,8 +101,8 @@ namespace FastLane.Web.Data.Migrations
                             Career = 0,
                             CorrectIndex = 2,
                             Explanation = "<h1> er hovedoverskriften. <head> inneholder metadata, og <header> er en del av siden.",
-                            Level = 0,
                             Options = "[\"\\u003Ch6\\u003E\",\"\\u003Chead\\u003E\",\"\\u003Ch1\\u003E\",\"\\u003Cheader\\u003E\"]",
+                            Rank = 0,
                             Text = "Hvilket HTML-element brukes for den største overskriften?"
                         },
                         new
@@ -112,8 +112,8 @@ namespace FastLane.Web.Data.Migrations
                             CodeSnippet = "int Sum(int n)\n{\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    return total;\n}",
                             CorrectIndex = 2,
                             Explanation = "Løkken legger sammen 1 + 2 + 3, som blir 6.",
-                            Level = 0,
                             Options = "[\"3\",\"5\",\"6\",\"0\"]",
+                            Rank = 0,
                             Text = "Hva returnerer metoden for Sum(3)?"
                         },
                         new
@@ -122,8 +122,8 @@ namespace FastLane.Web.Data.Migrations
                             Career = 2,
                             CorrectIndex = 1,
                             Explanation = "SELECT henter rader, for eksempel SELECT * FROM Players.",
-                            Level = 0,
                             Options = "[\"GET\",\"SELECT\",\"READ\",\"FETCH\"]",
+                            Rank = 0,
                             Text = "Hvilket SQL-nøkkelord brukes for å hente data fra en tabell?"
                         });
                 });
