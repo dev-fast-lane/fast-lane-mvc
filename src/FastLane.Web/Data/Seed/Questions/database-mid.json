@@ -1,0 +1,140 @@
+{
+  "career": "Database",
+  "rank": "Mid",
+  "questions": [
+    {
+      "text": "What is a foreign key?",
+      "options": [
+        "A key from another database",
+        "A column that refers to the primary key of another table",
+        "An encrypted key",
+        "A key with letters in it"
+      ],
+      "correctIndex": 1,
+      "explanation": "A foreign key such as Enrollment.PlayerId points to a row in another table and keeps the relation valid.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which JOIN returns only rows that have a match in both tables?",
+      "options": [
+        "LEFT JOIN",
+        "INNER JOIN",
+        "FULL JOIN",
+        "CROSS JOIN"
+      ],
+      "correctIndex": 1,
+      "explanation": "INNER JOIN keeps only matching pairs. LEFT JOIN also keeps unmatched rows from the left table.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does COUNT(*) return?",
+      "options": [
+        "The sum of a column",
+        "The number of rows",
+        "The largest value",
+        "The number of columns"
+      ],
+      "correctIndex": 1,
+      "explanation": "COUNT(*) counts rows in the result or in each group.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "How is a many-to-many relation usually stored?",
+      "options": [
+        "As a comma-separated list in one column",
+        "With a join table holding two foreign keys",
+        "With two primary keys in one table",
+        "It cannot be stored"
+      ],
+      "correctIndex": 1,
+      "explanation": "A join table (for example Enrollment with PlayerId and CourseId) links the two tables.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does this query return?",
+      "codeSnippet": "SELECT Career, COUNT(*)\nFROM Questions\nGROUP BY Career;",
+      "options": [
+        "The number of players",
+        "The number of questions per career",
+        "The total of all careers",
+        "An error"
+      ],
+      "correctIndex": 1,
+      "explanation": "GROUP BY makes one group per career and COUNT(*) counts the rows in each group.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which clause filters groups after GROUP BY?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "FILTER",
+        "LIMIT"
+      ],
+      "correctIndex": 1,
+      "explanation": "HAVING filters on aggregated values, for example HAVING COUNT(*) > 5. WHERE filters rows before grouping.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which JOIN keeps all rows from the left table even without a match?",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "CROSS JOIN",
+        "SELF JOIN"
+      ],
+      "correctIndex": 1,
+      "explanation": "LEFT JOIN keeps every left row and fills the right columns with NULL when there is no match.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does a unique index on (PlayerId, CourseId) prevent?",
+      "options": [
+        "A player having more than one course",
+        "The same player enrolling in the same course twice",
+        "Courses without players",
+        "Deleting players"
+      ],
+      "correctIndex": 1,
+      "explanation": "The pair must be unique, so each player can only have one row per course.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which aggregate function returns the average?",
+      "options": [
+        "SUM",
+        "MEAN",
+        "AVG",
+        "MID"
+      ],
+      "correctIndex": 2,
+      "explanation": "AVG returns the average of a numeric column.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does this query find?",
+      "codeSnippet": "SELECT p.Name\nFROM Players p\nLEFT JOIN Certificates c ON c.PlayerId = p.Id\nWHERE c.Id IS NULL;",
+      "options": [
+        "All players",
+        "Players with at least one certificate",
+        "Players without a certificate",
+        "Certificates without players"
+      ],
+      "correctIndex": 2,
+      "explanation": "The LEFT JOIN keeps every player, and WHERE c.Id IS NULL keeps those with no matching certificate.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does ON DELETE CASCADE on a foreign key do?",
+      "options": [
+        "Blocks the delete",
+        "Deletes the child rows when the parent row is deleted",
+        "Sets the foreign key to 0",
+        "Logs the delete"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cascade delete removes dependent rows automatically, for example the enrollments of a deleted player.",
+      "isExamQuestion": true
+    }
+  ]
+}

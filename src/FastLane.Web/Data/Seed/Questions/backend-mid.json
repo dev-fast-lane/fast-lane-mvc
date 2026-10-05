@@ -1,0 +1,139 @@
+{
+  "career": "Backend",
+  "rank": "Mid",
+  "questions": [
+    {
+      "text": "In MVC, which part handles the incoming request and picks a view?",
+      "options": [
+        "Model",
+        "View",
+        "Controller",
+        "Middleware"
+      ],
+      "correctIndex": 2,
+      "explanation": "The controller receives the request, works with models/services and returns a result such as a view.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "With the default route, which action handles /Game/Building/5?",
+      "options": [
+        "GameController.Index",
+        "GameController.Building with id = 5",
+        "BuildingController.Game",
+        "HomeController.Building"
+      ],
+      "correctIndex": 1,
+      "explanation": "The default pattern {controller=Home}/{action=Index}/{id?} maps Game to GameController, Building to the action and 5 to id.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which attribute makes a property required during model validation?",
+      "options": [
+        "[Key]",
+        "[Required]",
+        "[NotNull]",
+        "[Mandatory]"
+      ],
+      "correctIndex": 1,
+      "explanation": "[Required] adds a validation rule that ModelState checks when the model is bound.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Where are services registered for dependency injection?",
+      "options": [
+        "In appsettings.json",
+        "On builder.Services in Program.cs",
+        "In the _Layout view",
+        "In wwwroot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Services are added to builder.Services, for example builder.Services.AddScoped<IGameService, GameService>().",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What should a POST action do after a successful form submit?",
+      "options": [
+        "Return the same view",
+        "Redirect (Post/Redirect/Get)",
+        "Return JSON",
+        "Throw an exception"
+      ],
+      "correctIndex": 1,
+      "explanation": "Redirecting after POST stops the browser from submitting the form again when the user refreshes.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which attribute protects a POST action against cross-site request forgery?",
+      "options": [
+        "[HttpPost]",
+        "[Authorize]",
+        "[ValidateAntiForgeryToken]",
+        "[AllowAnonymous]"
+      ],
+      "correctIndex": 2,
+      "explanation": "[ValidateAntiForgeryToken] checks the token that the form tag helper adds to every form.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does ModelState.IsValid tell you?",
+      "options": [
+        "The database is reachable",
+        "All validation rules on the bound model passed",
+        "The user is logged in",
+        "The view exists"
+      ],
+      "correctIndex": 1,
+      "explanation": "ModelState collects binding and validation errors. IsValid is false if any rule failed.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What is the lifetime of a service registered with AddScoped?",
+      "options": [
+        "One instance for the whole app",
+        "One instance per HTTP request",
+        "A new instance every time it is injected",
+        "One instance per user"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scoped services live for one request. DbContext is normally scoped.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which attribute requires the user to be logged in?",
+      "options": [
+        "[Authorize]",
+        "[Required]",
+        "[Login]",
+        "[Secure]"
+      ],
+      "correctIndex": 0,
+      "explanation": "[Authorize] on a controller or action redirects anonymous users to the login page.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Why use a ViewModel instead of passing an entity straight to a view?",
+      "options": [
+        "Entities cannot be used in Razor",
+        "It only exposes the data the view needs and avoids over-posting",
+        "ViewModels are faster to query",
+        "It is required by EF Core"
+      ],
+      "correctIndex": 1,
+      "explanation": "A ViewModel shapes data for one view or form, so users cannot post values for fields they should not change.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does this action return when id is not found?",
+      "codeSnippet": "public IActionResult Details(int id)\n{\n    var item = _service.Find(id);\n    if (item == null) return NotFound();\n    return View(item);\n}",
+      "options": [
+        "200 OK with an empty page",
+        "404 Not Found",
+        "500 Internal Server Error",
+        "A redirect to Home"
+      ],
+      "correctIndex": 1,
+      "explanation": "NotFound() creates a 404 response.",
+      "isExamQuestion": true
+    }
+  ]
+}
