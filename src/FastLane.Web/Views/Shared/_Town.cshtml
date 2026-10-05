@@ -1,16 +1,24 @@
+@*
+    The whole game screen: town map with buildings, clock, middle panel and player marker.
+    Used by Home/Index (front page) and Game/Building (inside a building, a question or a result).
+*@
 @{
     // Set by GameController when inside a building; null on the front page
     var buildingId = ViewBag.BuildingId as string;
     var buildingName = ViewBag.BuildingName as string;
+
+    // Set by GameController.Building in schools and by GameController.Result after answering
     var question = ViewBag.Question as QuestionViewModel;
     var result = ViewBag.Result as AnswerResultViewModel;
 }
 <div class="town-frame">
+    @* data-current tells walk.js where the player is standing *@
     <div class="town" data-current="@buildingId">
 
-        <!-- Buildings: list and positions come from Models/Buildings.cs -->
+        @* Buildings: list and positions come from Models/Buildings.cs *@
         @foreach (var building in Buildings.All)
         {
+            @* Positions are % of the map. Invariant culture keeps "." as decimal separator in CSS *@
             <a class="building" asp-controller="Game" asp-action="Building" asp-route-id="@building.Id"
                title="@building.Name"
                style="@FormattableString.Invariant($"left: {building.Left}%; top: {building.Top}%; width: {building.Width}%;")">
@@ -18,15 +26,15 @@
             </a>
         }
 
-        <!-- Clock (not clickable) -->
         <img src="~/images/Clock/clock_00.png" class="town-clock" alt="Clock"
              style="left: 44.062%; top: 84.352%; width: 10%;" />
 
-        <!-- Middle panel -->
+        @* Middle panel: the building's interior is the background *@
         <div class="town-panel"
              style="@(buildingId != null ? $"background-image: url('/images/Interiors/interior_{buildingId}.png')" : "")">
             @if (buildingId == null)
             {
+                @* Front page: one sprite sheet per layer (body, shirt, hair, hat), animated in town.css *@
                 <div class="character">
                     <div class="char-layer" style="background-image: url('/images/Character/body_male.png')"></div>
                     <div class="char-layer" style="background-image: url('/images/Character/shirt_blue.png')"></div>
@@ -41,7 +49,7 @@
 
                     @if (result != null)
                     {
-                        <!-- After answering: show the result -->
+                        @* After answering: show the result *@
                         <p class="question-text">@result.QuestionText</p>
                         <p class="@(result.IsCorrect ? "result-correct" : "result-wrong")">
                             @(result.IsCorrect ? $"Correct! +{result.PointsEarned} points" : "Wrong answer")
@@ -54,7 +62,7 @@
                     }
                     else if (question != null)
                     {
-                        <!-- In a school: show the question -->
+                        @* In a school: show the question *@
                         <p class="question-text">@question.Text</p>
 
                         @if (question.CodeSnippet != null)
@@ -62,10 +70,12 @@
                             <pre class="question-code">@question.CodeSnippet</pre>
                         }
 
+                        @* asp-action adds the antiforgery token that GameController.Answer checks *@
                         <form asp-controller="Game" asp-action="Answer" method="post">
                             <input type="hidden" name="questionId" value="@question.Id" />
                             <input type="hidden" name="buildingId" value="@buildingId" />
 
+                            @* One radio per option; the value is the 0-based index (A = 0, B = 1, ...) *@
                             <div class="answer-list">
                                 @for (var i = 0; i < question.Options.Count; i++)
                                 {
@@ -80,6 +90,7 @@
                         </form>
                     }
                 </div>
+
                 <a asp-controller="Home" asp-action="Index" class="pixel-btn btn-done exit-btn"
                    aria-label="Exit building"></a>
             }
@@ -89,5 +100,6 @@
     </div>
 </div>
 
+@* road.js defines the road the marker walks along, so it must load before walk.js *@
 <script src="~/js/road.js"></script>
 <script src="~/js/walk.js"></script>

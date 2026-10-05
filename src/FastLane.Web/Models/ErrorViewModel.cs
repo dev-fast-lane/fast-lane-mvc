@@ -1,5 +1,6 @@
 namespace FastLane.Web.Models;
 
+// Data for Views/Shared/Error.cshtml.
 public class ErrorViewModel
 {
     public string? RequestId { get; set; }

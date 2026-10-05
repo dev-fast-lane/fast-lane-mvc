@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Data;
 
+// The app's database. Inherits the Identity tables (AspNetUsers, AspNetRoles, ...)
+// and adds the game tables below. Each DbSet is one table.
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
 {
     public DbSet<Question> Questions => Set<Question>();

@@ -6,17 +6,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Controllers;
 
+// Game flow in town: entering a building, answering a school question and showing the result.
 public class GameController : Controller
 {
     private const int PointsPerCorrectAnswer = 10;
 
     private readonly ApplicationDbContext _db;
 
+    // The database context is injected by ASP.NET (registered in Program.cs)
     public GameController(ApplicationDbContext db)
     {
         _db = db;
     }
 
+    // GET /Game/Building/{id}: shows the building in the middle panel.
+    // Returns 404 if the id is not one of the buildings in Models/Buildings.cs.
     public async Task<IActionResult> Building(string id)
     {
         var building = Buildings.Find(id);
@@ -37,6 +41,7 @@ public class GameController : Controller
                 .OrderBy(q => EF.Functions.Random())
                 .FirstOrDefaultAsync();
 
+            // Only safe fields go to the view, so the correct answer never reaches the HTML
             if (question != null)
             {
                 ViewBag.Question = new QuestionViewModel
@@ -52,6 +57,8 @@ public class GameController : Controller
         return View();
     }
 
+    // POST /Game/Answer: checks the chosen option, saves it as a Submission and gives points.
+    // Everything is validated here, since a POST can be sent by hand.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Answer(AnswerInputModel input)
@@ -94,9 +101,13 @@ public class GameController : Controller
         return RedirectToAction(nameof(Result), new { id = submission.Id, buildingId = input.BuildingId });
     }
 
+    // GET /Game/Result/{id}?buildingId=...: shows the outcome of one submission
+    // with the correct answer and the explanation.
     public async Task<IActionResult> Result(int id, string buildingId)
     {
         var building = Buildings.Find(buildingId);
+
+        // Include loads the question in the same query, otherwise submission.Question is null
         var submission = await _db.Submissions
             .Include(s => s.Question)
             .FirstOrDefaultAsync(s => s.Id == id);

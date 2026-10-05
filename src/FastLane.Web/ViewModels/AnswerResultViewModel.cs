@@ -5,9 +5,13 @@ namespace FastLane.Web.ViewModels;
 public class AnswerResultViewModel
 {
     public string QuestionText { get; set; } = string.Empty;
+
+    // Option texts, not indexes, so the view does not need to look them up
     public string ChosenOption { get; set; } = string.Empty;
     public string CorrectOption { get; set; } = string.Empty;
+
     public bool IsCorrect { get; set; }
     public string Explanation { get; set; } = string.Empty;
+
     public int PointsEarned { get; set; }
 }

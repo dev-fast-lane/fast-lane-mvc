@@ -4,12 +4,13 @@ using FastLane.Web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Services: SQLite database, Identity (users + roles), MVC and the question seeder
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
+// Login/registration pages come from the Identity UI; users are stored in the same database
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
@@ -25,7 +26,7 @@ using (var scope = app.Services.CreateScope())
     await scope.ServiceProvider.GetRequiredService<QuestionSeeder>().SeedAsync();
 }
 
-// Configure the HTTP request pipeline.
+// Request pipeline: error handling first, then routing, auth and endpoints
 if (app.Environment.IsDevelopment())
 {
     app.UseMigrationsEndPoint();
@@ -47,11 +48,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// URLs map to controller/action/id, e.g. /Game/Building/school_frontend
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Razor Pages are only used by the Identity UI (/Identity/Account/...)
 app.MapRazorPages()
    .WithStaticAssets();
 
