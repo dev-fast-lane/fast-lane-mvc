@@ -132,21 +132,3 @@
     transform: translate(-50%, -50%);    /* left/top = centre of the token */
     z-index: 10;
 }
-
-.top-layer {
-    position: absolute;
-    inset: 0;
-    background-size: 200% 100%;         /* sheet = 2 frames wide, 1 row */
-    background-position: 0% 0%;         /* frame 1: standing */
-    background-repeat: no-repeat;
-    image-rendering: pixelated;
-}
-
-.map-marker.walking .top-layer {
-    animation: step 0.3s steps(2) infinite;
-}
-
-@keyframes step {
-    from { background-position: 0% 0%; }
-    to   { background-position: 200% 0%; }
-}

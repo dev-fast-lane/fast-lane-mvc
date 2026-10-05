@@ -32,13 +32,14 @@ public class GameController : Controller
     };
     public IActionResult Building(string id)
     {
-        if (id == null || !Buildings.ContainsKey(id))
+        var building = Buildings.Find(id);
+        if (building == null)
         {
             return NotFound();
         }
 
-        ViewBag.BuildingId = id;
-        ViewBag.BuildingName = Buildings[id];
+        ViewBag.BuildingId = building.Id;
+        ViewBag.BuildingName = building.Name;
         return View();
     }
 
