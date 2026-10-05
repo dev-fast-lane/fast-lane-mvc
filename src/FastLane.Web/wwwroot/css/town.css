@@ -1,6 +1,6 @@
 .town-frame {
-    /* Width is limited to 90% of the viewport (minus the status bar) while preserving 496:286 ratio. */
-    --frame-width: min(90vw, calc((90vh - 2.5rem) * 496 / 286));
+    /* Width is limited to 90% of the viewport while preserving 496:286 ratio. */
+    --frame-width: min(90vw, calc(90vh * 496 / 286));
 
     width: var(--frame-width);
     aspect-ratio: 496 / 286;
@@ -58,7 +58,7 @@
     image-rendering: pixelated;
 }
 
-/* Dark box behind the text. Scrolls if the content is taller than the panel. */
+/* Dark box behind the text */
 .panel-box {
     background: rgba(26, 28, 44, 0.85);
     color: #fff;
@@ -66,19 +66,11 @@
     border-radius: 8px;
     text-align: center;
     font-family: sans-serif;
-    font-size: clamp(0.65rem, 1.1vw, 0.95rem);
-    width: 100%;
-    max-height: 100%;
-    overflow-y: auto;
-}
-
-.panel-box p {
-    margin: 0 0 0.4rem 0;
 }
 
 .panel-box h2 {
     color: #ffcd75;
-    font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+    font-size: 1.4rem;
     margin: 0 0 0.5rem 0;
 }
 
@@ -104,66 +96,10 @@
     aspect-ratio: 36 / 16;       /* same proportions as the button image */
 }
 
-/* Pixel buttons used as <button>: remove the browser look */
-button.pixel-btn {
-    border: 0;
-    padding: 0;
-    background-color: transparent;
-    cursor: pointer;
-}
-
-button.pixel-btn:disabled {
-    cursor: not-allowed;
-}
-
-/* Smaller buttons inside the panel (2x instead of 3x) */
-.panel-box .pixel-btn {
-    width: 72px;
-    height: 32px;
-    margin-top: 0.25rem;
-}
-
 /* Swap the image for each state */
 .btn-done        { background-image: url("/images/Buttons/btn_done_normal.png"); }
 .btn-done:hover  { background-image: url("/images/Buttons/btn_done_hover.png"); }
 .btn-done:active { background-image: url("/images/Buttons/btn_done_pressed.png"); }
-
-.btn-pay           { background-image: url("/images/Buttons/btn_pay_normal.png"); }
-.btn-pay:hover     { background-image: url("/images/Buttons/btn_pay_hover.png"); }
-.btn-pay:active    { background-image: url("/images/Buttons/btn_pay_pressed.png"); }
-.btn-pay:disabled  { background-image: url("/images/Buttons/btn_pay_disabled.png"); }
-
-.btn-study          { background-image: url("/images/Buttons/btn_study_normal.png"); }
-.btn-study:hover    { background-image: url("/images/Buttons/btn_study_hover.png"); }
-.btn-study:active   { background-image: url("/images/Buttons/btn_study_pressed.png"); }
-.btn-study:disabled { background-image: url("/images/Buttons/btn_study_disabled.png"); }
-
-.btn-exam          { background-image: url("/images/Buttons/btn_exam_normal.png"); }
-.btn-exam:hover    { background-image: url("/images/Buttons/btn_exam_hover.png"); }
-.btn-exam:active   { background-image: url("/images/Buttons/btn_exam_pressed.png"); }
-.btn-exam:disabled { background-image: url("/images/Buttons/btn_exam_disabled.png"); }
-
-.btn-apply          { background-image: url("/images/Buttons/btn_apply_normal.png"); }
-.btn-apply:hover    { background-image: url("/images/Buttons/btn_apply_hover.png"); }
-.btn-apply:active   { background-image: url("/images/Buttons/btn_apply_pressed.png"); }
-.btn-apply:disabled { background-image: url("/images/Buttons/btn_apply_disabled.png"); }
-
-.btn-work          { background-image: url("/images/Buttons/btn_work_normal.png"); }
-.btn-work:hover    { background-image: url("/images/Buttons/btn_work_hover.png"); }
-.btn-work:active   { background-image: url("/images/Buttons/btn_work_pressed.png"); }
-.btn-work:disabled { background-image: url("/images/Buttons/btn_work_disabled.png"); }
-
-.btn-sleep        { background-image: url("/images/Buttons/btn_sleep_normal.png"); }
-.btn-sleep:hover  { background-image: url("/images/Buttons/btn_sleep_hover.png"); }
-.btn-sleep:active { background-image: url("/images/Buttons/btn_sleep_pressed.png"); }
-
-.btn-next        { background-image: url("/images/Buttons/btn_next_normal.png"); }
-.btn-next:hover  { background-image: url("/images/Buttons/btn_next_hover.png"); }
-.btn-next:active { background-image: url("/images/Buttons/btn_next_pressed.png"); }
-
-.btn-back        { background-image: url("/images/Buttons/btn_back_normal.png"); }
-.btn-back:hover  { background-image: url("/images/Buttons/btn_back_hover.png"); }
-.btn-back:active { background-image: url("/images/Buttons/btn_back_pressed.png"); }
 
 .character {
     position: relative;
@@ -197,187 +133,20 @@ button.pixel-btn:disabled {
     z-index: 10;
 }
 
-/* ------------------------------------------------------------ game screen */
-
-/* Status bar above the town */
-.game {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+.top-layer {
+    position: absolute;
+    inset: 0;
+    background-size: 200% 100%;         /* sheet = 2 frames wide, 1 row */
+    background-position: 0% 0%;         /* frame 1: standing */
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
 }
 
-.status-bar {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    align-items: center;
-    color: #f4f4f4;
-    font-family: sans-serif;
-    font-size: 0.9rem;
+.map-marker.walking .top-layer {
+    animation: step 0.3s steps(2) infinite;
 }
 
-.status-bar strong {
-    color: #ffcd75;
-}
-
-.status-account {
-    margin-left: auto;
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-}
-
-.status-account form {
-    margin: 0;
-}
-
-.status-account a,
-.status-account .btn-link {
-    color: #73eff7;
-    font-size: inherit;
-    text-decoration: none;
-}
-
-/* Messages after an action */
-.game-message {
-    color: #a7f070;
-}
-
-.game-error {
-    color: #ff8a80;
-}
-
-/* Courses and jobs inside a building */
-.course-list,
-.job-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    text-align: left;
-}
-
-.course-card,
-.job-row {
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 6px;
-    padding: 0.4rem 0.6rem;
-}
-
-.job-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.locked {
-    opacity: 0.55;
-}
-
-.course-title {
-    font-weight: bold;
-}
-
-.course-level {
-    color: #ffcd75;
-    margin-right: 0.3rem;
-}
-
-.course-desc,
-.job-place {
-    color: #c0c0d0;
-    font-weight: normal;
-}
-
-.course-status.certified {
-    color: #a7f070;
-    font-weight: bold;
-}
-
-.course-actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-}
-
-.course-actions form {
-    margin: 0;
-}
-
-/* Questions */
-.attempt-info {
-    color: #c0c0d0;
-}
-
-.question-text {
-    font-weight: bold;
-}
-
-.code-snippet {
-    text-align: left;
-    background: #0f101a;
-    color: #e0e0e0;
-    padding: 0.5rem;
-    border-radius: 4px;
-    font-size: 0.85em;
-}
-
-.answer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.answer-btn {
-    text-align: left;
-    background: #333c57;
-    color: #fff;
-    border: 2px solid #566c86;
-    border-radius: 4px;
-    padding: 0.3rem 0.5rem;
-}
-
-.answer-btn:hover,
-.answer-btn:focus {
-    background: #41a6f6;
-    border-color: #73eff7;
-}
-
-.answer-letter {
-    font-weight: bold;
-    color: #ffcd75;
-    margin-right: 0.4rem;
-}
-
-.feedback {
-    font-weight: bold;
-}
-
-.feedback.correct {
-    color: #a7f070;
-}
-
-.feedback.wrong {
-    color: #ff8a80;
-}
-
-.explanation {
-    color: #c0c0d0;
-}
-
-/* Login, register and account pages */
-.account-card {
-    background: #f4f4f4;
-    border-radius: 8px;
-    padding: 1.5rem 2rem;
-    width: min(95vw, 720px);
-    max-height: 95vh;
-    overflow-y: auto;
-}
-
-.account-back {
-    display: inline-block;
-    margin-bottom: 1rem;
+@keyframes step {
+    from { background-position: 0% 0%; }
+    to   { background-position: 200% 0%; }
 }
