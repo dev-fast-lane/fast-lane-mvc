@@ -9,7 +9,7 @@ public static class QuestionSeed
     [
         new()
         {
-            Id = 1, Career = Career.Frontend, Level = 0,
+            Id = 1, Career = Career.Frontend, Rank = Rank.Junior,
             Text = "Hvilket HTML-element brukes for den største overskriften?",
             Options = ["<h6>", "<head>", "<h1>", "<header>"],
             CorrectIndex = 2,
@@ -17,7 +17,7 @@ public static class QuestionSeed
         },
         new()
         {
-            Id = 2, Career = Career.Backend, Level = 0,
+            Id = 2, Career = Career.Backend, Rank = Rank.Junior,
             Text = "Hva returnerer metoden for Sum(3)?",
             CodeSnippet = "int Sum(int n)\n{\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    return total;\n}",
             Options = ["3", "5", "6", "0"],
@@ -26,7 +26,7 @@ public static class QuestionSeed
         },
         new()
         {
-            Id = 3, Career = Career.Database, Level = 0,
+            Id = 3, Career = Career.Database, Rank = Rank.Junior,
             Text = "Hvilket SQL-nøkkelord brukes for å hente data fra en tabell?",
             Options = ["GET", "SELECT", "READ", "FETCH"],
             CorrectIndex = 1,
