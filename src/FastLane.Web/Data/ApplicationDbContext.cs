@@ -20,7 +20,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         builder.Entity<CareerProgress>()
             .HasKey(cp => new { cp.PlayerId, cp.Career });
 
-        builder.Entity<Question>()
-            .HasData(QuestionSeed.Questions);
+        // Questions are not seeded here but by QuestionSeeder at startup (Data/Seed/Questions/*.json)
     }
 }

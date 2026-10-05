@@ -1,0 +1,248 @@
+{
+  "career": "Frontend",
+  "rank": "Junior",
+  "questions": [
+    {
+      "text": "Which HTML element is used for the most important heading on a page?",
+      "options": [
+        "<h1>",
+        "<head>",
+        "<header>",
+        "<title>"
+      ],
+      "correctIndex": 0,
+      "explanation": "<h1> is the top-level heading. <head> holds metadata about the page and is not shown as content, <header> is an area that can contain headings, and <title> is the text shown in the browser tab.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which attribute gives an image a text alternative for screen readers?",
+      "options": [
+        "src",
+        "name",
+        "alt",
+        "title"
+      ],
+      "correctIndex": 2,
+      "explanation": "alt describes the image for screen readers and is shown if the image cannot load. title only adds a tooltip, src is the image address and name is not used on images.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which element creates a clickable link to another page?",
+      "options": [
+        "<nav>",
+        "<a>",
+        "<link>",
+        "<href>"
+      ],
+      "correctIndex": 1,
+      "explanation": "<a href=\"...\"> creates a hyperlink. <link> connects external resources such as stylesheets in <head>, href is an attribute and not an element, and <nav> only marks a group of navigation links.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Where should the <title> element be placed?",
+      "options": [
+        "Inside <body>",
+        "Inside <header>",
+        "After </html>",
+        "Inside <head>"
+      ],
+      "correctIndex": 3,
+      "explanation": "<title> is metadata, so it belongs inside <head>. The browser shows it in the tab and search engines use it as the page name.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which CSS property changes the color of text?",
+      "options": [
+        "background-color",
+        "color",
+        "font-color",
+        "text-color"
+      ],
+      "correctIndex": 1,
+      "explanation": "color sets the text color. font-color and text-color do not exist in CSS, and background-color colors the area behind the text.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does the CSS selector .card select?",
+      "options": [
+        "The element with id=\"card\"",
+        "All <card> elements",
+        "Elements with name=\"card\"",
+        "Elements with class=\"card\""
+      ],
+      "correctIndex": 3,
+      "explanation": "A dot selects by class, so .card matches every element with class=\"card\". A hash (#card) selects by id, and a plain name (card) would select <card> elements.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which CSS unit is relative to the font size of the root (<html>) element?",
+      "options": [
+        "rem",
+        "em",
+        "px",
+        "%"
+      ],
+      "correctIndex": 0,
+      "explanation": "rem means \"root em\" and always uses the font size of <html>. em uses the font size of the element itself (or of the parent when used on font-size), px is a fixed size and % depends on the property.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which property adds space inside an element, between its content and its border?",
+      "options": [
+        "border-spacing",
+        "gap",
+        "padding",
+        "margin"
+      ],
+      "correctIndex": 2,
+      "explanation": "padding is the space between content and border. margin is outside the border, border-spacing is only for table cells and gap is the space between items in flex and grid layouts.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which element is best for a list where the order of the items matters?",
+      "options": [
+        "<dl>",
+        "<li>",
+        "<ol>",
+        "<ul>"
+      ],
+      "correctIndex": 2,
+      "explanation": "<ol> is an ordered (numbered) list. <ul> is for lists where order does not matter, <dl> is for terms and descriptions, and <li> is a single item inside a list.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which input type hides the characters the user types?",
+      "options": [
+        "password",
+        "hidden",
+        "secret",
+        "text"
+      ],
+      "correctIndex": 0,
+      "explanation": "type=\"password\" shows dots instead of the typed characters. type=\"hidden\" is not shown at all and the user cannot type in it, and type=\"secret\" does not exist.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "How many columns does one row in the Bootstrap grid have?",
+      "options": [
+        "10",
+        "16",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bootstrap grid has 12 columns per row. 12 can be split into halves, thirds, quarters and sixths, so col-6 is half the row and col-4 is a third.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What color is the text \"Hello\"?",
+      "codeSnippet": "<p class=\"note\">Hello</p>\n\n<style>\n  p { color: blue; }\n  .note { color: red; }\n</style>",
+      "options": [
+        "Purple",
+        "Red",
+        "Blue",
+        "Black"
+      ],
+      "correctIndex": 1,
+      "explanation": "The class selector .note is more specific than the element selector p, so its color wins. Specificity decides before the order of the rules; order only matters when the specificity is the same.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which element should wrap the main content that is unique to the page?",
+      "options": [
+        "<article>",
+        "<main>",
+        "<section>",
+        "<body>"
+      ],
+      "correctIndex": 1,
+      "explanation": "<main> marks the main content of the page and should be used once. <section> and <article> are parts of the content, and <body> also contains the header, navigation and footer.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does the for attribute on a <label> do?",
+      "options": [
+        "Sets the text of the label",
+        "Chooses which form the label is sent with",
+        "Makes the input required",
+        "Connects the label to the input with the matching id"
+      ],
+      "correctIndex": 3,
+      "explanation": "for connects the label to the input with the same id. Clicking the label then focuses the input, and screen readers read the label for that input.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which CSS declaration turns an element into a flex container for its children?",
+      "options": [
+        "display: flex",
+        "position: flex",
+        "float: flex",
+        "align-items: flex"
+      ],
+      "correctIndex": 0,
+      "explanation": "display: flex makes the element a flex container, so its children are laid out in a row (or column). The other declarations are not valid CSS.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which property adds space outside an element's border?",
+      "options": [
+        "outline",
+        "border-width",
+        "margin",
+        "padding"
+      ],
+      "correctIndex": 2,
+      "explanation": "margin is the space outside the border. padding is inside the border, outline is drawn outside the border without taking up space, and border-width is the thickness of the border itself.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "How do you load an external CSS file into a page?",
+      "options": [
+        "<style src=\"site.css\">",
+        "<css href=\"site.css\">",
+        "<script src=\"site.css\">",
+        "<link rel=\"stylesheet\" href=\"site.css\">"
+      ],
+      "correctIndex": 3,
+      "explanation": "<link rel=\"stylesheet\" href=\"...\"> in <head> loads a stylesheet. <style> is for CSS written directly in the page and has no src attribute, and <script> loads JavaScript, not CSS.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What happens when the user clicks this button inside a <form>?",
+      "codeSnippet": "<form method=\"post\" action=\"/Profile/Save\">\n  <input name=\"nickname\">\n  <button type=\"submit\">Save</button>\n</form>",
+      "options": [
+        "The button is disabled",
+        "The form is submitted",
+        "Nothing happens without JavaScript",
+        "The page reloads without sending any data"
+      ],
+      "correctIndex": 1,
+      "explanation": "A button with type=\"submit\" sends the form to the URL in the form's action attribute. No JavaScript is needed. Note that a <button> inside a form is a submit button by default, even without the type attribute.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which Bootstrap class gives a container that is full width at every screen size?",
+      "options": [
+        ".container-full",
+        ".row",
+        ".container-fluid",
+        ".container"
+      ],
+      "correctIndex": 2,
+      "explanation": ".container-fluid is always 100% wide. .container has a fixed maximum width that changes at each breakpoint, .row is used inside a container for grid columns, and .container-full does not exist.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Why use <nav> instead of <div class=\"nav\"> for a menu?",
+      "options": [
+        "It tells browsers and screen readers that the content is navigation",
+        "It automatically styles the links as a menu",
+        "Links only work inside <nav>",
+        "The page loads faster"
+      ],
+      "correctIndex": 0,
+      "explanation": "<nav> is a semantic element: it tells browsers, search engines and screen readers that the content is navigation, so users can jump to it. It does not add any styling or make links work differently.",
+      "isExamQuestion": true
+    }
+  ]
+}
