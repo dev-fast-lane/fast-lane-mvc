@@ -2,6 +2,7 @@
     // Set by GameController when inside a building; null on the front page
     var buildingId = ViewBag.BuildingId as string;
     var buildingName = ViewBag.BuildingName as string;
+    var question = ViewBag.Question as QuestionViewModel;
 }
 <div class="town-frame">
     <div class="town" data-current="@buildingId">
@@ -36,6 +37,32 @@
             {
                 <div class="panel-box">
                     <h2>@buildingName</h2>
+
+                    @if (question != null)
+                    {
+                        <p class="question-text">@question.Text</p>
+
+                        @if (question.CodeSnippet != null)
+                        {
+                            <pre class="question-code">@question.CodeSnippet</pre>
+                        }
+
+                        <form asp-controller="Game" asp-action="Answer" method="post">
+                            <input type="hidden" name="questionId" value="@question.Id" />
+
+                            <div class="answer-list">
+                                @for (var i = 0; i < question.Options.Count; i++)
+                                {
+                                    <label class="answer-option">
+                                        <input type="radio" name="chosenIndex" value="@i" required />
+                                        @((char)('A' + i)). @question.Options[i]
+                                    </label>
+                                }
+                            </div>
+
+                            <button type="submit" class="pixel-btn btn-submit" aria-label="Submit answer"></button>
+                        </form>
+                    }
                 </div>
                 <a asp-controller="Home" asp-action="Index" class="pixel-btn btn-done exit-btn"
                    aria-label="Exit building"></a>

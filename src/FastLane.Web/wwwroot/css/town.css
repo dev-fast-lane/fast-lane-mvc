@@ -74,6 +74,39 @@
     margin: 0 0 0.5rem 0;
 }
 
+/* Question shown inside a school */
+.question-text {
+    margin: 0 0 0.5rem 0;
+}
+
+.question-code {
+    background: #000;
+    color: #a7f070;
+    text-align: left;
+    padding: 0.5rem;
+    margin: 0 0 0.5rem 0;
+    font-size: 0.8rem;
+}
+
+.answer-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* two options per row */
+    gap: 0.4rem;
+}
+
+.answer-option {
+    background: #333c57;
+    border: 2px solid #566c86;
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Highlight the chosen option */
+.answer-option:has(input:checked) {
+    border-color: #ffcd75;
+}
+
 /* Pixel-art button: the image is the button */
 .pixel-btn {
     display: inline-block;
@@ -100,6 +133,10 @@
 .btn-done        { background-image: url("/images/Buttons/btn_done_normal.png"); }
 .btn-done:hover  { background-image: url("/images/Buttons/btn_done_hover.png"); }
 .btn-done:active { background-image: url("/images/Buttons/btn_done_pressed.png"); }
+.btn-submit        { background-image: url("/images/Buttons/btn_submit_normal.png"); border: none; cursor: pointer; }
+.btn-submit:hover  { background-image: url("/images/Buttons/btn_submit_hover.png"); }
+.btn-submit:active { background-image: url("/images/Buttons/btn_submit_pressed.png"); }
+
 
 .character {
     position: relative;
