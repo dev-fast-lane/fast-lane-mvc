@@ -1,5 +1,6 @@
 namespace FastLane.Web.Models;
 
+// One answer given by a player, saved by GameController.Answer.
 public class Submission
 {
     public int Id { get; set; }

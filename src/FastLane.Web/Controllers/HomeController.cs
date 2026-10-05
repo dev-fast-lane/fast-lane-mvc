@@ -5,8 +5,10 @@ using FastLane.Web.Models;
 
 namespace FastLane.Web.Controllers;
 
+// Front page and the shared error page.
 public class HomeController(ILogger<HomeController> logger) : Controller
 {
+    // The town without a building selected; the panel shows the character
     public IActionResult Index()
     {
         return View();

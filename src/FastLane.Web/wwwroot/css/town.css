@@ -1,3 +1,5 @@
+/* Frame image around the map. The 8 px border is part of the 496x286 image, so the padding
+   is 8/496 of the width. A % padding would use the parent's width, hence the variable. */
 .town-frame {
     /* Width is limited to 90% of the viewport while preserving 496:286 ratio. */
     --frame-width: min(90vw, calc(90vh * 496 / 286));
@@ -11,6 +13,7 @@
     overflow: hidden;
 }
 
+/* The 480x270 map. All positions inside are % of this box, so everything scales together */
 .town {
     position: relative;
     width: 100%;
@@ -148,12 +151,14 @@
 .btn-next:active { background-image: url("/images/Buttons/btn_next_pressed.png"); }
 
 
+/* Front page character: 20x32 px frames */
 .character {
     position: relative;
     height: 80%;
     aspect-ratio: 20 / 32;
 }
 
+/* Each layer is an 8x4 sprite sheet, so the image is 800% x 400% of one frame */
 .char-layer {
     position: absolute;
     inset: 0;
@@ -164,11 +169,14 @@
     animation: idle 1.4s steps(8) infinite;
 }
  
+/* Steps through the 8 frames of the first row. With 8 columns one frame step is 100/7 %,
+   so 8 steps end at 114.286 % and the loop restarts at frame 0 */
 @keyframes idle {
        from { background-position: 0% 0%; }
        to   { background-position: 114.286% 0%; }
 }
 
+/* Player token on the map, moved by walk.js */
 .map-marker {
     position: absolute;
     width: 2%;                           /* size on the map */

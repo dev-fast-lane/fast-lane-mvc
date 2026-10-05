@@ -6,11 +6,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Data;
 
+// Runs at startup (see Program.cs) and adds questions from Data/Seed/Questions/*.json.
+// One file holds all questions for one Career + Rank. A pair that already has questions
+// in the database is skipped, so restarting the app does not add duplicates.
+// Invalid files or questions are logged and skipped instead of stopping the app.
 public class QuestionSeeder(
     ApplicationDbContext db,
     IWebHostEnvironment environment,
     ILogger<QuestionSeeder> logger)
 {
+    // Lets the files use "Frontend"/"Junior" for the enums and any casing for property names
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -65,6 +70,7 @@ public class QuestionSeeder(
         await db.SaveChangesAsync();
     }
 
+    // Returns null if the file is not valid JSON
     private async Task<QuestionFile?> ReadFileAsync(string file)
     {
         try
