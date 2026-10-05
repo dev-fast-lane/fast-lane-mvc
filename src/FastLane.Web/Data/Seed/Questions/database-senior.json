@@ -1,0 +1,139 @@
+{
+  "career": "Database",
+  "rank": "Senior",
+  "questions": [
+    {
+      "text": "What is the main purpose of an index?",
+      "options": [
+        "To store backups",
+        "To make lookups and sorting on a column faster",
+        "To encrypt data",
+        "To enforce passwords"
+      ],
+      "correctIndex": 1,
+      "explanation": "An index is a sorted structure that lets the database find rows without scanning the whole table.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is a transaction?",
+      "options": [
+        "A payment",
+        "A group of statements that succeed or fail together",
+        "A type of index",
+        "A backup"
+      ],
+      "correctIndex": 1,
+      "explanation": "A transaction is all-or-nothing: if one statement fails, the earlier ones are rolled back.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What does the A in ACID stand for?",
+      "options": [
+        "Availability",
+        "Atomicity",
+        "Accuracy",
+        "Authorization"
+      ],
+      "correctIndex": 1,
+      "explanation": "Atomicity: a transaction happens completely or not at all. The others are Consistency, Isolation and Durability.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Why normalize a database?",
+      "options": [
+        "To make it larger",
+        "To avoid duplicated data and update anomalies",
+        "To remove primary keys",
+        "To store everything in one table"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normalization splits data so each fact is stored once, which avoids inconsistent copies.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "Which EF Core command creates a migration from model changes?",
+      "options": [
+        "dotnet ef database drop",
+        "dotnet ef migrations add <Name>",
+        "dotnet ef dbcontext scaffold",
+        "dotnet build"
+      ],
+      "correctIndex": 1,
+      "explanation": "migrations add compares the model with the snapshot and generates Up/Down code. database update applies it.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is the N+1 query problem?",
+      "options": [
+        "A query that returns one extra row",
+        "Running one query for a list and then one more query per item",
+        "A missing primary key",
+        "A syntax error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Loading related data item by item causes many round trips. Use Include or a projection to load it in one query.",
+      "isExamQuestion": false
+    },
+    {
+      "text": "What is a downside of adding many indexes?",
+      "options": [
+        "Reads become slower",
+        "Inserts and updates become slower and use more space",
+        "Data can be lost",
+        "Queries return wrong results"
+      ],
+      "correctIndex": 1,
+      "explanation": "Every index must be updated on writes, so too many indexes slow down inserts/updates and use disk space.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which constraint makes sure a value exists in another table?",
+      "options": [
+        "CHECK",
+        "UNIQUE",
+        "FOREIGN KEY",
+        "DEFAULT"
+      ],
+      "correctIndex": 2,
+      "explanation": "A foreign key constraint rejects values that do not match a row in the referenced table.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "What does this EF Core code do?",
+      "codeSnippet": "var players = await db.Players\n    .Include(p => p.Certificates)\n    .ToListAsync();",
+      "options": [
+        "Loads players only",
+        "Loads players and their certificates in one query",
+        "Deletes certificates",
+        "Creates a migration"
+      ],
+      "correctIndex": 1,
+      "explanation": "Include tells EF Core to load the related Certificates together with each player.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Which isolation problem is a 'dirty read'?",
+      "options": [
+        "Reading data that another uncommitted transaction changed",
+        "Reading the same row twice",
+        "Reading a deleted table",
+        "Reading without an index"
+      ],
+      "correctIndex": 0,
+      "explanation": "A dirty read sees changes that may still be rolled back. Higher isolation levels prevent it.",
+      "isExamQuestion": true
+    },
+    {
+      "text": "Why change the schema with a migration instead of editing the database by hand?",
+      "options": [
+        "Hand edits are not allowed by SQLite",
+        "The change is versioned in code and applied the same way on every machine",
+        "Migrations are faster",
+        "It deletes old data"
+      ],
+      "correctIndex": 1,
+      "explanation": "Migrations live in source control, so everyone in the group gets the same schema with dotnet ef database update.",
+      "isExamQuestion": true
+    }
+  ]
+}

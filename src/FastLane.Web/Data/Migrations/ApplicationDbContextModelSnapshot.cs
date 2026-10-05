@@ -93,39 +93,6 @@ namespace FastLane.Web.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Questions");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Career = 0,
-                            CorrectIndex = 2,
-                            Explanation = "<h1> er hovedoverskriften. <head> inneholder metadata, og <header> er en del av siden.",
-                            Options = "[\"\\u003Ch6\\u003E\",\"\\u003Chead\\u003E\",\"\\u003Ch1\\u003E\",\"\\u003Cheader\\u003E\"]",
-                            Rank = 0,
-                            Text = "Hvilket HTML-element brukes for den største overskriften?"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Career = 1,
-                            CodeSnippet = "int Sum(int n)\n{\n    int total = 0;\n    for (int i = 1; i <= n; i++) total += i;\n    return total;\n}",
-                            CorrectIndex = 2,
-                            Explanation = "Løkken legger sammen 1 + 2 + 3, som blir 6.",
-                            Options = "[\"3\",\"5\",\"6\",\"0\"]",
-                            Rank = 0,
-                            Text = "Hva returnerer metoden for Sum(3)?"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Career = 2,
-                            CorrectIndex = 1,
-                            Explanation = "SELECT henter rader, for eksempel SELECT * FROM Players.",
-                            Options = "[\"GET\",\"SELECT\",\"READ\",\"FETCH\"]",
-                            Rank = 0,
-                            Text = "Hvilket SQL-nøkkelord brukes for å hente data fra en tabell?"
-                        });
                 });
 
             modelBuilder.Entity("FastLane.Web.Models.Submission", b =>
