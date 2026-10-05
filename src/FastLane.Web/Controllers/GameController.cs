@@ -15,6 +15,7 @@ public class GameController : Controller
     {
         _db = db;
     }
+    private const int PointsPerCorrectAnswer = 10;
     public async Task<IActionResult> Building(string id)
     {
         var building = Buildings.Find(id);
@@ -57,4 +58,19 @@ public class GameController : Controller
         "school_database" => Career.Database,
         _ => null
     };
+
+    // MVP: everyone shares one default player, since Player is not linked to a user yet.
+    // Creates the player the first time it is needed.
+    private async Task<Player> GetDefaultPlayerAsync()
+    {
+        var player = await _db.Players.FirstOrDefaultAsync();
+        if (player == null)
+        {
+            player = new Player { Name = "Player 1" };
+            _db.Players.Add(player);
+            await _db.SaveChangesAsync();
+        }
+
+        return player;
+    }
 }
