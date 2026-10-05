@@ -3,10 +3,11 @@
     var buildingId = ViewBag.BuildingId as string;
     var buildingName = ViewBag.BuildingName as string;
     var question = ViewBag.Question as QuestionViewModel;
+    var result = ViewBag.Result as AnswerResultViewModel;
 }
 <div class="town-frame">
     <div class="town" data-current="@buildingId">
-    
+
         <!-- Buildings: list and positions come from Models/Buildings.cs -->
         @foreach (var building in Buildings.All)
         {
@@ -38,8 +39,22 @@
                 <div class="panel-box">
                     <h2>@buildingName</h2>
 
-                    @if (question != null)
+                    @if (result != null)
                     {
+                        <!-- After answering: show the result -->
+                        <p class="question-text">@result.QuestionText</p>
+                        <p class="@(result.IsCorrect ? "result-correct" : "result-wrong")">
+                            @(result.IsCorrect ? $"Correct! +{result.PointsEarned} points" : "Wrong answer")
+                        </p>
+                        <p>Your answer: @result.ChosenOption<br />Correct answer: @result.CorrectOption</p>
+                        <p class="result-explanation">@result.Explanation</p>
+
+                        <a asp-controller="Game" asp-action="Building" asp-route-id="@buildingId" class="pixel-btn btn-next"
+                           aria-label="Next question"></a>
+                    }
+                    else if (question != null)
+                    {
+                        <!-- In a school: show the question -->
                         <p class="question-text">@question.Text</p>
 
                         @if (question.CodeSnippet != null)
@@ -49,6 +64,7 @@
 
                         <form asp-controller="Game" asp-action="Answer" method="post">
                             <input type="hidden" name="questionId" value="@question.Id" />
+                            <input type="hidden" name="buildingId" value="@buildingId" />
 
                             <div class="answer-list">
                                 @for (var i = 0; i < question.Options.Count; i++)

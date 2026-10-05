@@ -107,6 +107,11 @@
     border-color: #ffcd75;
 }
 
+/* Result after answering */
+.result-correct { color: #a7f070; font-weight: bold; }
+.result-wrong   { color: #ef7d57; font-weight: bold; }
+.result-explanation { font-style: italic; }
+
 /* Pixel-art button: the image is the button */
 .pixel-btn {
     display: inline-block;
@@ -133,9 +138,14 @@
 .btn-done        { background-image: url("/images/Buttons/btn_done_normal.png"); }
 .btn-done:hover  { background-image: url("/images/Buttons/btn_done_hover.png"); }
 .btn-done:active { background-image: url("/images/Buttons/btn_done_pressed.png"); }
+
 .btn-submit        { background-image: url("/images/Buttons/btn_submit_normal.png"); border: none; cursor: pointer; }
 .btn-submit:hover  { background-image: url("/images/Buttons/btn_submit_hover.png"); }
 .btn-submit:active { background-image: url("/images/Buttons/btn_submit_pressed.png"); }
+
+.btn-next        { background-image: url("/images/Buttons/btn_next_normal.png"); }
+.btn-next:hover  { background-image: url("/images/Buttons/btn_next_hover.png"); }
+.btn-next:active { background-image: url("/images/Buttons/btn_next_pressed.png"); }
 
 
 .character {

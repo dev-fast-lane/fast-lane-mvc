@@ -1,13 +1,14 @@
-using FastLane.Web.ViewModels;
-using Microsoft.EntityFrameworkCore;
 using FastLane.Web.Data;
 using FastLane.Web.Models;
+using FastLane.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace FastLane.Web.Controllers;
 
 public class GameController : Controller
 {
+    private const int PointsPerCorrectAnswer = 10;
 
     private readonly ApplicationDbContext _db;
 
@@ -15,7 +16,7 @@ public class GameController : Controller
     {
         _db = db;
     }
-    private const int PointsPerCorrectAnswer = 10;
+
     public async Task<IActionResult> Building(string id)
     {
         var building = Buildings.Find(id);
@@ -27,6 +28,7 @@ public class GameController : Controller
         ViewBag.BuildingId = building.Id;
         ViewBag.BuildingName = building.Name;
 
+        // Schools show a random Junior question for their career; Full-stack picks from all careers
         if (id.StartsWith("school_"))
         {
             var career = CareerForBuilding(id);
@@ -46,7 +48,79 @@ public class GameController : Controller
                 };
             }
         }
+
         return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Answer(AnswerInputModel input)
+    {
+        if (!ModelState.IsValid || Buildings.Find(input.BuildingId) == null)
+        {
+            return BadRequest();
+        }
+
+        var question = await _db.Questions.FindAsync(input.QuestionId);
+        if (question == null)
+        {
+            return NotFound();
+        }
+
+        // The index must point to one of this question's options
+        var chosenIndex = input.ChosenIndex!.Value;
+        if (chosenIndex >= question.Options.Count)
+        {
+            return BadRequest();
+        }
+
+        var isCorrect = chosenIndex == question.CorrectIndex;
+        var points = isCorrect ? PointsPerCorrectAnswer : 0;
+
+        var player = await GetDefaultPlayerAsync();
+        var submission = new Submission
+        {
+            PlayerId = player.Id,
+            QuestionId = question.Id,
+            ChosenIndex = chosenIndex,
+            IsCorrect = isCorrect,
+            PointsEarned = points
+        };
+        _db.Submissions.Add(submission);
+        player.Points += points;
+        await _db.SaveChangesAsync();
+
+        // Post/Redirect/Get: a refresh shows the result again instead of answering twice
+        return RedirectToAction(nameof(Result), new { id = submission.Id, buildingId = input.BuildingId });
+    }
+
+    public async Task<IActionResult> Result(int id, string buildingId)
+    {
+        var building = Buildings.Find(buildingId);
+        var submission = await _db.Submissions
+            .Include(s => s.Question)
+            .FirstOrDefaultAsync(s => s.Id == id);
+
+        if (building == null || submission?.Question == null)
+        {
+            return NotFound();
+        }
+
+        var question = submission.Question;
+        ViewBag.BuildingId = building.Id;
+        ViewBag.BuildingName = building.Name;
+        ViewBag.Result = new AnswerResultViewModel
+        {
+            QuestionText = question.Text,
+            ChosenOption = question.Options[submission.ChosenIndex],
+            CorrectOption = question.Options[question.CorrectIndex],
+            IsCorrect = submission.IsCorrect,
+            Explanation = question.Explanation,
+            PointsEarned = submission.PointsEarned
+        };
+
+        // Same page as the building, the panel shows the result instead of a question
+        return View(nameof(Building));
     }
 
     // Maps a school building to its career. Returns null for buildings that are not a school
