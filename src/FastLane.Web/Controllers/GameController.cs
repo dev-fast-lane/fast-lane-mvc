@@ -1,9 +1,17 @@
+using FastLane.Web.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FastLane.Web.Controllers;
 
 public class GameController : Controller
 {
+
+    private readonly ApplicationDbContext _db;
+
+    public GameController(ApplicationDbContext db)
+    {
+        _db = db;
+    }
     private static readonly Dictionary<string, string> Buildings = new()
     {
         ["school_frontend"] = "Frontend School",
@@ -33,4 +41,6 @@ public class GameController : Controller
         ViewBag.BuildingName = Buildings[id];
         return View();
     }
+
+
 }
