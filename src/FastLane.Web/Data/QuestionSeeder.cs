@@ -26,6 +26,14 @@ public class QuestionSeeder(
             return;
         }
 
+        // Career + Rank pairs that already have questions in the database
+        var seeded = (await db.Questions.Select(q => new { q.Career, q.Rank }).Distinct().ToListAsync())
+            .Select(q => (q.Career, q.Rank))
+            .ToHashSet();
+
+        // Pairs added from a file in this run, so a second file for the same pair is not added too
+        var addedNow = new HashSet<(Career, Rank)>();
+
         foreach (var file in Directory.GetFiles(folder, "*.json").Order())
         {
             var fileName = Path.GetFileName(file);
@@ -36,9 +44,16 @@ public class QuestionSeeder(
                 continue;
             }
 
-            var alreadySeeded = await db.Questions.AnyAsync(q => q.Career == seed.Career && q.Rank == seed.Rank);
-            if (alreadySeeded)
+            var pair = (seed.Career, seed.Rank);
+            if (seeded.Contains(pair))
             {
+                continue;
+            }
+
+            if (!addedNow.Add(pair))
+            {
+                logger.LogWarning("{File}: {Career} {Rank} was already added from another file, file skipped",
+                    fileName, seed.Career, seed.Rank);
                 continue;
             }
 
