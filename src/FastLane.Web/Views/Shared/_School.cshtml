@@ -1,0 +1,185 @@
+@using System.Text.Json
+@model SchoolContent
+@*
+    School screen in three steps: 1 help a student, 2 study, 3 exam.
+    A 960x540 stage that school.js scales to fit the panel. Content comes as JSON in data-school;
+    the exam question is a real form that posts to GameController.Answer.
+*@
+@{
+    var buildingId = (string)ViewBag.BuildingId;
+    var exam = ViewBag.Question as QuestionViewModel;
+    var json = JsonSerializer.Serialize(Model, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+    string Layers(string[] names) => string.Join("", names.Select(n =>
+        $"<div class=\"sc-layer\" style=\"background-image:url('/images/Character/{n}.png')\"></div>"));
+    var elev1 = Layers(["body_male", "shirt_red", "hair_male"]);
+    var elev2 = Layers(["body_female", "shirt_blue", "hair_female"]);
+    var lady = Layers(["body_female", "shirt_purple"]) +
+        "<div class=\"sc-layer sc-gray\" style=\"background-image:url('/images/Character/hair_female.png')\"></div>";
+}
+<div class="school" data-school="@json" data-building="@buildingId" data-has-exam="@(exam != null ? "1" : "0")"
+     style="--accent: @Model.Accent">
+    <div class="school-stage">
+
+        <div class="sc-top">
+            <span class="sc-title">@Model.SchoolName</span>
+            <div class="sc-steps">
+                <div class="sc-step" data-step="help"><span>1</span><span>HJELP</span></div>
+                <div class="sc-step" data-step="study"><span>2</span><span>STUDER</span></div>
+                <div class="sc-step" data-step="exam"><span>3</span><span>EKSAMEN</span></div>
+            </div>
+        </div>
+
+        @* Hub: student, bookshelf and examiner *@
+        <div class="sc-view" data-view="hub">
+            <div class="sc-spot" data-go="help" style="left:110px;top:150px;width:220px;height:300px">
+                <div class="sc-bubble" style="left:0;top:0;width:220px" data-help-bubble><span>Hjelp! Koden min virker ikke.</span><i style="left:66px"></i></div>
+                <div class="sc-person" style="left:50px;top:136px">@Html.Raw(elev1)</div>
+                <div class="sc-screen" style="left:118px;top:178px"><div style="background:#73eff7"></div></div>
+                <div class="sc-desk" style="left:20px;top:206px"></div>
+                <div class="sc-tag" style="left:20px;top:282px" data-tag="help">1 · HJELP ELEV</div>
+            </div>
+
+            <div class="sc-spot sc-nohover" style="left:330px;top:150px;width:180px;height:300px">
+                <div class="sc-person" style="left:40px;top:136px">@Html.Raw(elev2)</div>
+                <div class="sc-screen" style="left:104px;top:178px"><div style="background:#a7f070"></div></div>
+                <div class="sc-desk" style="left:10px;top:206px;width:160px"></div>
+            </div>
+
+            <div class="sc-spot" data-go="study" style="left:530px;top:210px;width:140px;height:240px">
+                <div class="sc-shelf">
+                    <div><b style="height:48px;background:#ef7d57"></b><b style="height:52px;background:#41a6f6"></b><b style="width:16px;height:44px;background:#ffcd75"></b><b style="height:50px;background:#38b764"></b><b style="height:40px;background:#b13e53;transform:rotate(12deg);transform-origin:bottom left;margin-left:4px"></b></div>
+                    <div><b style="width:16px;height:50px;background:#3b5dc9"></b><b style="height:46px;background:#a7f070"></b><b style="height:52px;background:#ef7d57"></b><b style="height:44px;background:#73eff7"></b><b style="height:48px;background:#5d275d"></b></div>
+                    <div><b style="height:44px;background:#ffcd75"></b><b style="width:16px;height:52px;background:#257179"></b><b style="height:48px;background:#41a6f6"></b></div>
+                </div>
+                <div class="sc-tag" style="left:0;top:222px" data-tag="study">2 · STUDER</div>
+            </div>
+
+            <div class="sc-spot" data-go="lady" style="left:700px;top:150px;width:220px;height:300px">
+                <div class="sc-bubble sc-small" style="left:70px;top:92px" data-lady-idle>EKSAMEN?<i style="left:20px;width:10px;height:10px;bottom:-9px"></i></div>
+                <div class="sc-person" style="left:70px;top:136px">@Html.Raw(lady)</div>
+                <div class="sc-desk sc-lady-desk" style="left:10px;top:206px;width:200px"></div>
+                <div class="sc-tag" style="left:10px;top:282px" data-tag="exam">3 · EKSAMEN</div>
+            </div>
+
+            <div class="sc-bubble sc-ask" hidden data-lady-ask>
+                <div data-can-exam>
+                    <div class="sc-asktext">Er du klar? Eksamen tar 2 timer, og du får ingen hint.</div>
+                    <div class="sc-row">
+                        <img src="~/images/Buttons/btn_exam_normal.png" alt="Eksamen" class="sc-img" data-start-exam />
+                        <button type="button" class="sc-btn" data-close-lady>IKKE ENNÅ</button>
+                    </div>
+                </div>
+                <div data-cant-exam hidden>
+                    <div class="sc-asktext">Hjelp en elev og studer litt først, så snakkes vi.</div>
+                    <button type="button" class="sc-btn" data-close-lady>OK</button>
+                </div>
+                <i style="left:182px"></i>
+            </div>
+        </div>
+
+        @* Step 1: tap the line with the bug *@
+        <div class="sc-view sc-overlay" data-view="help" hidden>
+            <div class="sc-help">
+                <div class="sc-col">
+                    <div class="sc-bubble sc-rel"><span data-help-ask></span><i style="left:50px"></i></div>
+                    <div class="sc-person sc-zoom">@Html.Raw(elev1)</div>
+                </div>
+                <div class="sc-editor">
+                    <div class="sc-tabs"><span class="sc-file" data-help-file></span><span class="sc-hint">TRYKK PÅ LINJEN MED FEILEN</span></div>
+                    <div class="sc-lines" data-help-lines></div>
+                    <div class="sc-foot">
+                        <span class="sc-badge" data-help-found hidden>FUNNET!</span>
+                        <span class="sc-foottext" data-help-text>Les koden og finn linjen som gir feil.</span>
+                        <img src="~/images/Buttons/btn_done_normal.png" alt="Tilbake" class="sc-img sc-right" data-go="hub" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Step 2: read the topic, then three random tasks *@
+        <div class="sc-view sc-overlay" data-view="study" hidden>
+            <div class="sc-card">
+                <div class="sc-row">
+                    <span class="sc-badge sc-accent">STUDER</span>
+                    <span class="sc-heading" data-study-topic></span>
+                    <div class="sc-pips" data-study-pips></div>
+                </div>
+
+                <div data-study-phase="intro" class="sc-phase">
+                    <div class="sc-lead" data-study-text></div>
+                    <pre class="sc-code" data-study-code></pre>
+                    <div class="sc-row sc-bottom">
+                        <img src="~/images/Buttons/btn_study_normal.png" alt="Studer" class="sc-img" data-study-start />
+                        <span class="sc-meta">3 OPPGAVER</span>
+                        <img src="~/images/Buttons/btn_done_normal.png" alt="Tilbake" class="sc-img sc-right" data-go="hub" />
+                    </div>
+                </div>
+
+                <div data-study-phase="q" class="sc-phase" hidden>
+                    <div class="sc-row"><span class="sc-meta" data-study-n></span><span class="sc-type" data-study-type></span></div>
+                    <div class="sc-qtext" data-study-prompt></div>
+                    <pre class="sc-code" data-study-qcode hidden></pre>
+                    <div class="sc-row" data-study-fill hidden>
+                        <span class="sc-meta">____ =</span>
+                        <input class="sc-input" data-study-input placeholder="Skriv svaret" spellcheck="false" autocomplete="off" />
+                        <button type="button" class="sc-btn sc-check" data-study-check>SJEKK</button>
+                    </div>
+                    <div class="sc-opts" data-study-opts hidden></div>
+                    <div class="sc-row sc-bottom sc-feedback" data-study-result hidden>
+                        <span class="sc-badge" data-study-res></span>
+                        <span class="sc-foottext" data-study-feedback></span>
+                        <img src="~/images/Buttons/btn_next_normal.png" alt="Neste" class="sc-img sc-right" data-study-next />
+                    </div>
+                </div>
+
+                <div data-study-phase="done" class="sc-phase sc-center" hidden>
+                    <span class="sc-bigtitle">TEMAET ER LEST</span>
+                    <span class="sc-score" data-study-score></span>
+                    <span class="sc-lead">Nå kan du snakke med sensoren om eksamen.</span>
+                    <div class="sc-row sc-bottom sc-full">
+                        <button type="button" class="sc-btn sc-ghost" data-study-start>NY ØKT</button>
+                        <img src="~/images/Buttons/btn_done_normal.png" alt="Tilbake" class="sc-img sc-right" data-go="hub" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Step 3: exam sheet. A real form, so the server checks the answer *@
+        @if (exam != null)
+        {
+            <div class="sc-view sc-exam" data-view="exam" hidden>
+                <form asp-controller="Game" asp-action="Answer" method="post" class="sc-sheet">
+                    <input type="hidden" name="questionId" value="@exam.Id" />
+                    <input type="hidden" name="buildingId" value="@buildingId" />
+                    <div class="sc-margin"></div>
+                    <div class="sc-row">
+                        <span class="sc-stamp">EKSAMEN</span>
+                        <div class="sc-col"><span class="sc-examschool">@Model.SchoolName</span><span class="sc-examrank">JUNIOR → MID</span></div>
+                        <div class="sc-timer"><span data-timer-text>00:60</span><div><div data-timer-bar></div></div></div>
+                    </div>
+                    <span class="sc-examn">OPPGAVE 1 AV 1</span>
+                    <div class="sc-qtext">@exam.Text</div>
+                    @if (exam.CodeSnippet != null)
+                    {
+                        <pre class="sc-examcode">@exam.CodeSnippet</pre>
+                    }
+                    <div class="sc-examopts">
+                        @for (var i = 0; i < exam.Options.Count; i++)
+                        {
+                            <label class="sc-examopt">
+                                <input type="radio" name="chosenIndex" value="@i" required />
+                                <span class="sc-box"></span>
+                                <span class="sc-letter">@((char)('A' + i))</span>
+                                <span class="sc-opttext">@exam.Options[i]</span>
+                            </label>
+                        }
+                    </div>
+                    <div class="sc-row sc-bottom">
+                        <span class="sc-examnote">Ingen hint under eksamen.</span>
+                        <button type="submit" class="pixel-btn btn-submit sc-right sc-submit" disabled aria-label="Lever"></button>
+                    </div>
+                </form>
+            </div>
+        }
+    </div>
+</div>

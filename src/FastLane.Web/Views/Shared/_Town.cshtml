@@ -42,6 +42,14 @@
                     <div class="char-layer" style="background-image: url('/images/Character/hat_cap.png')"></div>
                 </div>
             }
+            else if (result == null && ViewBag.School is SchoolContent school)
+            {
+                @* In a school: the three-step school screen (hub, help, study, exam) *@
+                <partial name="_School" model="school" />
+
+                <a asp-controller="Home" asp-action="Index" class="pixel-btn btn-done exit-btn"
+                   aria-label="Exit building"></a>
+            }
             else
             {
                 <div class="panel-box">
@@ -104,3 +112,4 @@
 <script src="~/js/road.js"></script>
 <script src="~/js/walk.js"></script>
 <script src="~/js/sky.js"></script>
+<script src="~/js/school.js"></script>

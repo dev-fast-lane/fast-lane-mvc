@@ -36,6 +36,7 @@ public class GameController : Controller
         if (id.StartsWith("school_"))
         {
             var career = CareerForBuilding(id);
+            ViewBag.School = SchoolContent.For(career);
             var question = await _db.Questions
                 .Where(q => q.Rank == Rank.Junior && (career == null || q.Career == career))
                 .OrderBy(q => EF.Functions.Random())

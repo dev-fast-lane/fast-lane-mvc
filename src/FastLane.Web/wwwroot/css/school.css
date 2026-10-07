@@ -1,0 +1,224 @@
+/* School screen (Views/Shared/_School.cshtml). Everything is laid out on a 960x540 stage,
+   which school.js scales to fit the panel, so sizes here are in "design pixels".
+   Fonts: Silkscreen for titles/labels, Pixelify Sans for text, VT323 for code. */
+
+.school {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #f4f4f4;
+}
+
+.school [hidden] { display: none !important; }
+
+.school-stage {
+    position: relative;
+    width: 960px;
+    height: 540px;
+    transform-origin: 0 0;
+}
+
+.school button { font-family: inherit; }
+.sc-img { width: 108px; height: 48px; cursor: pointer; flex: none; image-rendering: pixelated; }
+.sc-img:hover { filter: brightness(1.15); }
+.sc-right { margin-left: auto; }
+
+/* Top bar with the three steps */
+.sc-top {
+    position: absolute; left: 0; top: 0; right: 0; height: 44px; z-index: 50;
+    display: flex; align-items: center; gap: 16px; padding: 0 12px 0 16px;
+    background: rgba(15, 16, 26, 0.92); border-bottom: 2px solid var(--accent);
+}
+.sc-title { font-family: 'Silkscreen', monospace; font-size: 16px; color: var(--accent); }
+.sc-steps { display: flex; gap: 4px; }
+.sc-step {
+    display: flex; gap: 6px; padding: 3px 8px; background: #333c57; color: #94b0c2;
+    font-family: 'Silkscreen', monospace; font-size: 11px;
+}
+.sc-step.done { background: #38b764; color: #1a1c2c; }
+
+.sc-view { position: absolute; inset: 0; }
+.sc-overlay { background: rgba(15, 16, 26, 0.84); padding: 64px 28px 24px; display: flex; }
+
+/* Hub */
+.sc-spot { position: absolute; cursor: pointer; }
+.sc-spot:hover { filter: brightness(1.15); }
+.sc-spot.sc-nohover { cursor: default; }
+.sc-spot.sc-nohover:hover { filter: none; }
+
+.sc-bubble {
+    position: absolute; background: #f4f4f4; color: #1a1c2c; border: 3px solid #1a1c2c;
+    padding: 8px 10px; font-size: 16px; line-height: 1.2; box-shadow: 0 4px 0 rgba(15, 16, 26, 0.5);
+}
+.sc-bubble i {
+    position: absolute; bottom: -11px; width: 14px; height: 14px; background: #f4f4f4;
+    border-right: 3px solid #1a1c2c; border-bottom: 3px solid #1a1c2c; transform: rotate(45deg);
+}
+.sc-bubble.sc-small { padding: 4px 8px; font-family: 'Silkscreen', monospace; font-size: 12px; }
+.sc-bubble.sc-rel { position: relative; padding: 10px 12px; font-size: 18px; line-height: 1.25; }
+
+/* Characters: one 8x4 sprite sheet per layer, shown at frame 0 (80x128 px) */
+.sc-person { position: absolute; width: 80px; height: 128px; }
+.sc-person.sc-zoom { position: relative; zoom: 1.6; margin-left: 12px; }
+.sc-layer {
+    position: absolute; inset: 0; background-position: 0 0; background-size: 640px 512px;
+    background-repeat: no-repeat; image-rendering: pixelated;
+}
+.sc-gray { filter: grayscale(1) brightness(2.4); }
+
+.sc-screen { position: absolute; width: 46px; height: 30px; background: #0f101a; border: 3px solid #333c57; }
+.sc-screen div { margin: 3px; height: 12px; }
+
+.sc-desk { position: absolute; width: 160px; }
+.sc-desk::before { content: ''; display: block; height: 12px; background: #94b0c2; border: 3px solid #1a1c2c; }
+.sc-desk::after {
+    content: ''; display: block; height: 30px; margin: 0 10px; background: #566c86;
+    border: 3px solid #1a1c2c; border-top: none;
+}
+.sc-lady-desk::before { background: #5d275d; }
+.sc-lady-desk::after { height: 56px; margin: 0; background: #333c57; }
+
+.sc-tag {
+    position: absolute; padding: 3px 8px; background: rgba(15, 16, 26, 0.9);
+    font-family: 'Silkscreen', monospace; font-size: 12px; color: #ffcd75;
+}
+.sc-tag.done { color: #38b764; }
+
+.sc-shelf {
+    position: absolute; left: 0; top: 10px; width: 140px; height: 202px; background: #333c57;
+    border: 3px solid #1a1c2c; display: flex; flex-direction: column; gap: 6px; padding: 8px 8px 0;
+}
+.sc-shelf > div { height: 56px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 6px solid #566c86; }
+.sc-shelf b { width: 13px; display: block; }
+
+/* The examiner's question */
+.sc-ask {
+    left: 600px; top: 96px; width: 300px; z-index: 5; padding: 12px; display: flex;
+    flex-direction: column; gap: 10px;
+}
+.sc-asktext { font-size: 18px; line-height: 1.2; margin-bottom: 10px; }
+.sc-row { display: flex; align-items: center; gap: 10px; }
+.sc-btn {
+    font-family: 'Silkscreen', monospace; font-size: 12px; padding: 8px 10px; background: transparent;
+    color: #1a1c2c; border: 2px solid #1a1c2c; cursor: pointer;
+}
+.sc-btn:hover { background: #94b0c2; }
+
+/* Step 1: help a student */
+.sc-help { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; width: 100%; }
+.sc-col { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.sc-editor { display: flex; flex-direction: column; background: #0f101a; border: 3px solid #333c57; min-height: 0; }
+.sc-tabs { display: flex; align-items: center; gap: 12px; background: #1a1c2c; border-bottom: 2px solid #333c57; }
+.sc-file {
+    font-family: 'VT323', monospace; font-size: 20px; padding: 4px 14px; background: #0f101a;
+    border-top: 2px solid var(--accent);
+}
+.sc-hint { margin-left: auto; padding-right: 12px; font-family: 'Silkscreen', monospace; font-size: 11px; color: #94b0c2; }
+.sc-lines { flex: 1; display: flex; flex-direction: column; padding: 10px 0; }
+.sc-line { display: flex; align-items: center; gap: 14px; padding: 2px 12px 2px 0; cursor: pointer; }
+.sc-line:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sc-line .n { width: 40px; text-align: right; font-family: 'VT323', monospace; font-size: 22px; color: #566c86; }
+.sc-line .t { flex: 1; font-family: 'VT323', monospace; font-size: 24px; color: #a7f070; white-space: pre; }
+.sc-line .m { font-family: 'Silkscreen', monospace; font-size: 11px; }
+.sc-line.wrong { background: #333c57; }
+.sc-line.bug { background: #b13e53; }
+.sc-line.bug .n { color: #f4f4f4; }
+.sc-foot {
+    display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-top: 2px solid #333c57; min-height: 70px;
+}
+.sc-foottext { font-size: 16px; line-height: 1.2; color: #94b0c2; }
+.sc-foottext.found { color: #f4f4f4; }
+.sc-badge {
+    font-family: 'Silkscreen', monospace; font-size: 12px; color: #1a1c2c; background: #38b764;
+    padding: 3px 8px; flex: none;
+}
+.sc-badge.sc-accent { background: var(--accent); }
+.sc-badge.bad { background: #b13e53; }
+
+/* Step 2: study */
+.sc-card {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; background: #29366f;
+    border: 4px solid var(--accent); padding: 18px 22px; min-height: 0;
+}
+.sc-phase { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.sc-phase.sc-center { align-items: center; justify-content: center; }
+.sc-heading { font-family: 'Silkscreen', monospace; font-size: 20px; }
+.sc-pips { margin-left: auto; display: flex; gap: 6px; }
+.sc-pips div { width: 18px; height: 10px; background: #1a1c2c; border: 2px solid #1a1c2c; }
+.sc-lead { font-size: 20px; line-height: 1.3; }
+.sc-code {
+    margin: 0; padding: 10px 14px; background: #1a1c2c; font-family: 'VT323', monospace;
+    font-size: 24px; line-height: 1.05; color: #a7f070; white-space: pre-wrap;
+}
+.sc-bottom { margin-top: auto; min-height: 52px; gap: 14px; }
+.sc-full { width: 100%; }
+.sc-meta { font-family: 'Silkscreen', monospace; font-size: 12px; color: #94b0c2; flex: none; }
+.sc-type {
+    font-family: 'Silkscreen', monospace; font-size: 11px; color: #73eff7; border: 2px solid #73eff7; padding: 1px 6px;
+}
+.sc-qtext { font-size: 22px; line-height: 1.25; }
+.sc-input {
+    flex: 1; min-width: 0; height: 44px; padding: 0 12px; background: #0f101a; border: 3px solid #566c86;
+    color: #f4f4f4; font-family: 'VT323', monospace; font-size: 26px; outline: none;
+}
+.sc-input.right { border-color: #38b764; }
+.sc-input.wrong { border-color: #b13e53; }
+.sc-check { background: #566c86; flex: none; font-size: 13px; padding: 12px 14px; }
+.sc-check.ready { background: #ffcd75; }
+.sc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sc-opt {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #1a1c2c;
+    border: 2px solid #566c86; color: #f4f4f4; cursor: pointer; font-family: 'VT323', monospace; font-size: 24px; text-align: left;
+}
+.sc-opt:hover:not(:disabled) { filter: brightness(1.15); }
+.sc-opt:disabled { cursor: default; }
+.sc-opt.right { background: #38b764; border-color: #38b764; color: #1a1c2c; }
+.sc-opt.picked { background: #b13e53; border-color: #b13e53; }
+.sc-opt.dim { color: #566c86; }
+.sc-opt small { margin-left: auto; font-family: 'Silkscreen', monospace; font-size: 10px; }
+.sc-bigtitle { font-family: 'Silkscreen', monospace; font-size: 28px; color: #a7f070; }
+.sc-score { font-family: 'Silkscreen', monospace; font-size: 16px; }
+.sc-ghost { padding: 10px 12px; border-color: #94b0c2; color: #94b0c2; }
+.sc-ghost:hover { background: transparent; color: #f4f4f4; border-color: #f4f4f4; }
+
+/* Step 3: exam paper */
+.sc-exam { z-index: 40; background: #0f101a; display: flex; align-items: center; justify-content: center; }
+.sc-sheet {
+    position: relative; width: 700px; height: 500px; background-color: #f4f4f4;
+    background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(148, 176, 194, 0.45) 31px 33px);
+    color: #1a1c2c; padding: 20px 28px 20px 72px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 8px 8px 0 #333c57; overflow: auto;
+}
+.sc-margin { position: absolute; left: 52px; top: 0; bottom: 0; width: 3px; background: #b13e53; }
+.sc-stamp {
+    font-family: 'Silkscreen', monospace; font-size: 20px; color: #b13e53; border: 3px solid #b13e53;
+    padding: 2px 10px; transform: rotate(-3deg);
+}
+.sc-sheet .sc-col { gap: 0; }
+.sc-examschool { font-family: 'Silkscreen', monospace; font-size: 13px; }
+.sc-examrank { font-family: 'Silkscreen', monospace; font-size: 11px; color: #566c86; }
+.sc-examn { font-family: 'Silkscreen', monospace; font-size: 12px; color: #566c86; }
+.sc-timer { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.sc-timer > span { font-family: 'Silkscreen', monospace; font-size: 24px; }
+.sc-timer > div { width: 120px; height: 6px; background: #94b0c2; }
+.sc-timer > div > div { height: 100%; background: #1a1c2c; }
+.sc-timer.low > span { color: #b13e53; }
+.sc-timer.low > div > div { background: #b13e53; }
+.sc-examcode {
+    margin: 0; padding: 6px 12px; background: #f4f4f4; border: 2px solid #1a1c2c;
+    font-family: 'VT323', monospace; font-size: 19px; line-height: 1; white-space: pre-wrap;
+}
+.sc-examopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.sc-examopt { display: flex; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; }
+.sc-examopt input { position: absolute; opacity: 0; pointer-events: none; }
+.sc-box { width: 22px; height: 22px; border: 3px solid #1a1c2c; flex: none; }
+.sc-examopt input:checked + .sc-box { background: #1a1c2c; }
+.sc-examopt input:focus-visible + .sc-box { outline: 2px solid #3b5dc9; outline-offset: 2px; }
+.sc-letter { font-family: 'Silkscreen', monospace; font-size: 14px; }
+.sc-opttext { font-size: 20px; }
+.sc-examnote { font-size: 16px; color: #566c86; }
+.sc-submit { margin: 0; width: 111px; border: none; cursor: pointer; }
+.sc-submit:disabled { background-image: url("/images/Buttons/btn_submit_disabled.png"); cursor: default; }
+
+.exit-btn[hidden] { display: none; }
