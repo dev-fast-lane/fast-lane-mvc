@@ -59,6 +59,10 @@
                         </p>
                         <p>Your answer: @result.ChosenOption<br />Correct answer: @result.CorrectOption</p>
                         <p class="result-explanation">@result.Explanation</p>
+                        @if (result.GoldBlocked)
+                        {
+                            <p class="result-wrong">Ingen gull: gjør «Hjelp elev» først.</p>
+                        }
                         <div class="money-slot"><vc:money-tracker from="@((int)ViewBag.MoneyFrom)" /></div>
 
                         <a asp-controller="Game" asp-action="Building" asp-route-id="@buildingId" class="pixel-btn btn-next"

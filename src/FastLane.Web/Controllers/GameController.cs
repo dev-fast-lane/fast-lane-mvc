@@ -10,15 +10,15 @@ namespace FastLane.Web.Controllers;
 public class GameController : Controller
 {
     private const int PointsPerCorrectAnswer = 10;
-    private const int MoneyForExam = 100;
-    private const int MoneyForHelp = 30;
 
     private readonly ApplicationDbContext _db;
+    private readonly MoneyService _money;
 
     // The database context is injected by ASP.NET (registered in Program.cs)
-    public GameController(ApplicationDbContext db)
+    public GameController(ApplicationDbContext db, MoneyService money)
     {
         _db = db;
+        _money = money;
     }
 
     // GET /Game/Building/{id}: shows the building in the middle panel.
@@ -39,6 +39,8 @@ public class GameController : Controller
         {
             var career = CareerForBuilding(id);
             ViewBag.School = SchoolContent.For(career);
+            var player = await DefaultPlayer.GetAsync(_db);
+            ViewBag.HelpPaid = await _money.IsHelpPaidAsync(player.Id, id);
             var question = await _db.Questions
                 .Where(q => q.Rank == Rank.Junior && (career == null || q.Career == career))
                 .OrderBy(q => EF.Functions.Random())
@@ -98,19 +100,19 @@ public class GameController : Controller
         };
         _db.Submissions.Add(submission);
         player.Points += points;
-
-        // Passing the exam pays gold; the result page counts the money up from the old amount
-        var money = isCorrect ? MoneyForExam : 0;
-        player.Money += money;
         await _db.SaveChangesAsync();
+
+        // Passing the exam pays gold once the help step is done; the result page counts up from the old amount
+        var money = await _money.PayExamAsync(player, input.BuildingId, isCorrect);
         TempData["MoneyDelta"] = money;
+        TempData["GoldBlocked"] = isCorrect && money == 0;
 
         // Post/Redirect/Get: a refresh shows the result again instead of answering twice
         return RedirectToAction(nameof(Result), new { id = submission.Id, buildingId = input.BuildingId });
     }
 
     // POST /Game/Reward: pays the gold for helping a student in a school (step 1). Called by school.js.
-    // MVP: the fix is checked in the browser, so this can be called by hand.
+    // The fix is checked in the browser, but the server pays only once per school cycle.
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Reward(string buildingId)
@@ -120,10 +122,10 @@ public class GameController : Controller
             return BadRequest();
         }
 
+        // Paid once per cycle; delta is 0 if it was already paid
         var player = await DefaultPlayer.GetAsync(_db);
-        player.Money += MoneyForHelp;
-        await _db.SaveChangesAsync();
-        return Json(new { money = player.Money, delta = MoneyForHelp });
+        var delta = await _money.PayHelpAsync(player, buildingId);
+        return Json(new { money = player.Money, delta });
     }
 
     // GET /Game/Result/{id}?buildingId=...: shows the outcome of one submission
@@ -156,7 +158,8 @@ public class GameController : Controller
             IsCorrect = submission.IsCorrect,
             Explanation = question.Explanation,
             PointsEarned = submission.PointsEarned,
-            MoneyEarned = delta
+            MoneyEarned = delta,
+            GoldBlocked = TempData["GoldBlocked"] as bool? ?? false
         };
 
         // Same page as the building, the panel shows the result instead of a question

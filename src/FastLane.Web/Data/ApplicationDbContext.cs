@@ -12,6 +12,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Player> Players => Set<Player>();
     public DbSet<CareerProgress> CareerProgress => Set<CareerProgress>();
     public DbSet<Submission> Submissions => Set<Submission>();
+    public DbSet<MoneyTransaction> MoneyTransactions => Set<MoneyTransaction>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

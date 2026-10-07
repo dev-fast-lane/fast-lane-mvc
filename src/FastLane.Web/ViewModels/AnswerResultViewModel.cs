@@ -16,4 +16,7 @@ public class AnswerResultViewModel
     public int PointsEarned { get; set; }
 
     public int MoneyEarned { get; set; }
+
+    // Correct, but no gold because the help step was not done in this cycle
+    public bool GoldBlocked { get; set; }
 }

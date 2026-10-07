@@ -36,6 +36,32 @@ namespace FastLane.Web.Data.Migrations
                     b.ToTable("CareerProgress");
                 });
 
+            modelBuilder.Entity("FastLane.Web.Models.MoneyTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId");
+
+                    b.ToTable("MoneyTransactions");
+                });
+
             modelBuilder.Entity("FastLane.Web.Models.Player", b =>
                 {
                     b.Property<int>("Id")
@@ -328,6 +354,17 @@ namespace FastLane.Web.Data.Migrations
                 {
                     b.HasOne("FastLane.Web.Models.Player", "Player")
                         .WithMany("CareerProgress")
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("FastLane.Web.Models.MoneyTransaction", b =>
+                {
+                    b.HasOne("FastLane.Web.Models.Player", "Player")
+                        .WithMany()
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

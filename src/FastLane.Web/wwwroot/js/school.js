@@ -7,7 +7,7 @@
     const data = JSON.parse(root.dataset.school);
     const stage = root.querySelector('.school-stage');
     const hasExam = root.dataset.hasExam === '1';
-    const lockExam = false;          // true: the exam only opens after help and study are done
+    const lockExam = true;           // the exam opens after the help step, since only then does it pay gold
     const EXAM_SECONDS = 60;
 
     const $ = (sel, from) => (from || root).querySelector(sel);
@@ -22,6 +22,9 @@
     const storeKey = 'school-done-' + root.dataset.building;
     let done = { help: false, study: false, exam: false };
     try { done = Object.assign(done, JSON.parse(sessionStorage.getItem(storeKey) || '{}')); } catch (e) { }
+    // The server decides if the help step counts in this school's current cycle (see MoneyService)
+    done.help = root.dataset.helpPaid === '1';
+    if (!done.help) done.study = false;
     function markDone(step) {
         done[step] = true;
         try { sessionStorage.setItem(storeKey, JSON.stringify(done)); } catch (e) { }
@@ -52,7 +55,7 @@
     const ladyAsk = $('[data-lady-ask]'), ladyIdle = $('[data-lady-idle]');
     function closeLady() { ladyAsk.hidden = true; ladyIdle.hidden = false; }
     function openLady() {
-        const can = hasExam && (!lockExam || (done.help && done.study));
+        const can = hasExam && (!lockExam || done.help);
         $('[data-can-exam]').hidden = !can;
         $('[data-cant-exam]').hidden = can;
         ladyAsk.hidden = false; ladyIdle.hidden = true;

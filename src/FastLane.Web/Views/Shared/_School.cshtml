@@ -16,7 +16,7 @@
     var lady = Layers(["body_female", "shirt_purple"]) +
         "<div class=\"sc-layer sc-gray\" style=\"background-image:url('/images/Character/hair_female.png')\"></div>";
 }
-<div class="school" data-school="@json" data-building="@buildingId" data-has-exam="@(exam != null ? "1" : "0")"
+<div class="school" data-school="@json" data-building="@buildingId" data-has-exam="@(exam != null ? "1" : "0")" data-help-paid="@((ViewBag.HelpPaid as bool? ?? false) ? "1" : "0")"
      style="--accent: @Model.Accent">
     <form>@Html.AntiForgeryToken()</form>
     <div class="school-stage">
@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div data-cant-exam hidden>
-                    <div class="sc-asktext">Hjelp en elev og studer litt først, så snakkes vi.</div>
+                    <div class="sc-asktext">Hjelp en elev først, så snakkes vi.</div>
                     <button type="button" class="sc-btn" data-close-lady>OK</button>
                 </div>
                 <i style="left:182px"></i>
