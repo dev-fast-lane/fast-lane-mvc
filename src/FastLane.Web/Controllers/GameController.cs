@@ -10,6 +10,8 @@ namespace FastLane.Web.Controllers;
 public class GameController : Controller
 {
     private const int PointsPerCorrectAnswer = 10;
+    private const int MoneyForExam = 100;
+    private const int MoneyForHelp = 30;
 
     private readonly ApplicationDbContext _db;
 
@@ -85,7 +87,7 @@ public class GameController : Controller
         var isCorrect = chosenIndex == question.CorrectIndex;
         var points = isCorrect ? PointsPerCorrectAnswer : 0;
 
-        var player = await GetDefaultPlayerAsync();
+        var player = await DefaultPlayer.GetAsync(_db);
         var submission = new Submission
         {
             PlayerId = player.Id,
@@ -96,10 +98,32 @@ public class GameController : Controller
         };
         _db.Submissions.Add(submission);
         player.Points += points;
+
+        // Passing the exam pays gold; the result page counts the money up from the old amount
+        var money = isCorrect ? MoneyForExam : 0;
+        player.Money += money;
         await _db.SaveChangesAsync();
+        TempData["MoneyDelta"] = money;
 
         // Post/Redirect/Get: a refresh shows the result again instead of answering twice
         return RedirectToAction(nameof(Result), new { id = submission.Id, buildingId = input.BuildingId });
+    }
+
+    // POST /Game/Reward: pays the gold for helping a student in a school (step 1). Called by school.js.
+    // MVP: the fix is checked in the browser, so this can be called by hand.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reward(string buildingId)
+    {
+        if (Buildings.Find(buildingId) == null || !buildingId.StartsWith("school_"))
+        {
+            return BadRequest();
+        }
+
+        var player = await DefaultPlayer.GetAsync(_db);
+        player.Money += MoneyForHelp;
+        await _db.SaveChangesAsync();
+        return Json(new { money = player.Money, delta = MoneyForHelp });
     }
 
     // GET /Game/Result/{id}?buildingId=...: shows the outcome of one submission
@@ -119,6 +143,9 @@ public class GameController : Controller
         }
 
         var question = submission.Question;
+        var delta = TempData["MoneyDelta"] as int? ?? 0;
+        var player = await DefaultPlayer.GetAsync(_db);
+        ViewBag.MoneyFrom = player.Money - delta;
         ViewBag.BuildingId = building.Id;
         ViewBag.BuildingName = building.Name;
         ViewBag.Result = new AnswerResultViewModel
@@ -128,7 +155,8 @@ public class GameController : Controller
             CorrectOption = question.Options[question.CorrectIndex],
             IsCorrect = submission.IsCorrect,
             Explanation = question.Explanation,
-            PointsEarned = submission.PointsEarned
+            PointsEarned = submission.PointsEarned,
+            MoneyEarned = delta
         };
 
         // Same page as the building, the panel shows the result instead of a question
@@ -144,19 +172,4 @@ public class GameController : Controller
         "school_database" => Career.Database,
         _ => null
     };
-
-    // MVP: everyone shares one default player, since Player is not linked to a user yet.
-    // Creates the player the first time it is needed.
-    private async Task<Player> GetDefaultPlayerAsync()
-    {
-        var player = await _db.Players.FirstOrDefaultAsync();
-        if (player == null)
-        {
-            player = new Player { Name = "Player 1" };
-            _db.Players.Add(player);
-            await _db.SaveChangesAsync();
-        }
-
-        return player;
-    }
 }

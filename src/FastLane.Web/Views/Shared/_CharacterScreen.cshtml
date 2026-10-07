@@ -1,0 +1,59 @@
+@model CharacterViewModel
+@*
+    Front page panel: the player, schools with rank, daily quest, weekly time, housing and money.
+    A 960x540 stage that character.js scales to fit the panel. The town stays visible behind it.
+*@
+<div class="char-screen">
+    <div class="cs-stage">
+        <div class="cs-top">
+            <span class="cs-name">@Model.PlayerName</span>
+            <span class="cs-week">UKE @Model.Week</span>
+            <div class="cs-money"><vc:money-tracker /></div>
+        </div>
+        <div class="cs-grid">
+            <div class="cs-box cs-schools">
+                <span class="cs-label">SKOLER</span>
+                @foreach (var s in Model.Schools)
+                {
+                    <div class="cs-school">
+                        <img src="~/images/Buildings/@(s.ImageId).png" alt="@s.Name" />
+                        <span>@s.Name</span>
+                        <span class="cs-rank" style="background:@s.Accent">@s.RankText</span>
+                    </div>
+                }
+            </div>
+
+            <div class="cs-middle">
+                @* Sprite sheets, one per layer (body, shirt, hair, hat), animated in town.css *@
+                <div class="cs-char">
+                    <div class="char-layer" style="background-image: url('/images/Character/body_male.png')"></div>
+                    <div class="char-layer" style="background-image: url('/images/Character/shirt_blue.png')"></div>
+                    <div class="char-layer" style="background-image: url('/images/Character/hair_male.png')"></div>
+                    <div class="char-layer" style="background-image: url('/images/Character/hat_cap.png')"></div>
+                </div>
+                <div class="cs-shadow"></div>
+            </div>
+
+            <div class="cs-right">
+                <div class="cs-box">
+                    <span class="cs-label">DAGENS QUEST</span>
+                    <span class="cs-text">Svar riktig på 3 spørsmål i Database School</span>
+                    <span class="cs-reward">+100 GULL</span>
+                </div>
+                <div class="cs-box">
+                    <div class="cs-between"><span class="cs-label">TID DENNE UKEN</span><span class="cs-left">@(Model.HoursTotal - Model.HoursUsed) T IGJEN</span></div>
+                    <div class="cs-rows">
+                        <div><span>Grunntid</span><span>40 t</span></div>
+                        <div><span>Søvnbonus fra bolig</span><span>@Model.BonusText</span></div>
+                        <div><span>Brukt</span><span>@Model.HoursUsed av @Model.HoursTotal t</span></div>
+                    </div>
+                </div>
+                <div class="cs-box">
+                    <span class="cs-label">BOLIG</span>
+                    <div class="cs-housing"><img src="~/images/Buildings/@(Model.HousingImage).png" alt="@Model.HousingName" /><span>@Model.HousingName</span></div>
+                    <div class="cs-between cs-rent"><span>Leie</span><span>@Model.RentText</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

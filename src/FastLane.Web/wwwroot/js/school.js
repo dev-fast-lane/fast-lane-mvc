@@ -69,6 +69,18 @@
         if (e.target.closest('[data-start-exam]')) startExam();
     });
 
+    // Gold for helping the student; the server answers with the new total
+    function reward() {
+        const token = root.querySelector('input[name=__RequestVerificationToken]');
+        fetch('/Game/Reward', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ buildingId: root.dataset.building, __RequestVerificationToken: token ? token.value : '' })
+        }).then(r => r.ok ? r.json() : null)
+          .then(j => { if (j && window.fastLaneMoney) window.fastLaneMoney.set(j.money, j.delta); })
+          .catch(() => { });
+    }
+
     // ---- Step 1: help a student ----
     let wrong = [], solved = false;
     function startHelp() { wrong = []; solved = false; renderHelp(); }
@@ -87,12 +99,13 @@
             row.children[2].textContent = solved && isBug ? 'FEILEN' : wrong.includes(i) ? 'IKKE HER' : '';
             row.addEventListener('click', () => {
                 if (solved || wrong.includes(i)) return;
-                if (isBug) { solved = true; markDone('help'); } else wrong.push(i);
+                if (isBug) { solved = true; if (!done.help) reward(); markDone('help'); } else wrong.push(i);
                 renderHelp();
             });
             box.appendChild(row);
         });
         $('[data-help-found]').hidden = !solved;
+        $('[data-help-found]').textContent = 'FUNNET! +30 GULL';
         const t = $('[data-help-text]');
         t.textContent = solved ? data.helpFix : 'Les koden og finn linjen som gir feil.';
         t.classList.toggle('found', solved);

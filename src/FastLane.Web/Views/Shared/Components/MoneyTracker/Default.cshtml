@@ -1,0 +1,8 @@
+@model FastLane.Web.ViewComponents.MoneyTrackerModel
+@* money.js animates data-from -> data-money, and later changes through fastLaneMoney.set() *@
+<div class="money" data-money="@Model.Money" data-from="@Model.From">
+    <span class="money-coin"></span>
+    <span class="money-amount">@Model.From.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("nb-NO"))</span>
+    <span class="money-label">GULL</span>
+    <span class="money-arrow"></span>
+</div>

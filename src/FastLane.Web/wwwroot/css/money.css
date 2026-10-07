@@ -1,0 +1,29 @@
+/* Money counter, the same everywhere (school top bar, character screen, result) */
+.money {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px;
+    background: #1a1c2c; border: 2px solid #ffcd75; box-shadow: 0 3px 0 #0f101a;
+    font-family: 'Silkscreen', monospace; white-space: nowrap; color: #f4f4f4;
+}
+.money-coin {
+    width: 16px; height: 16px; flex: none; background: #ffcd75; border: 2px solid #5d275d;
+    box-shadow: inset -3px -3px 0 #ef7d57, inset 3px 3px 0 #fff3c4;
+}
+.money-amount { font-size: 16px; min-width: 48px; text-align: right; display: inline-block; }
+.money-label { font-size: 11px; color: #94b0c2; }
+.money-arrow { font-size: 11px; }
+.money.up { border-color: #38b764; }
+.money.down { border-color: #b13e53; }
+.money.up .money-amount, .money.up .money-arrow { color: #a7f070; }
+.money.down .money-amount, .money.down .money-arrow { color: #ef7d57; }
+.money.up .money-amount, .money.down .money-amount { animation: money-bump .35s steps(4); }
+.money-float {
+    position: absolute; right: 6px; top: -18px; font-size: 13px; text-shadow: 0 2px 0 #1a1c2c;
+    animation: money-float 1.2s steps(10) forwards; pointer-events: none;
+}
+.money.up .money-float { color: #a7f070; }
+.money.down .money-float { color: #ef7d57; }
+@keyframes money-float { 0% { transform: translateY(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes money-bump { 0% { transform: scale(1); } 30% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* In the result panel */
+.money-slot { margin-top: 0.5rem; font-size: 0.9rem; }

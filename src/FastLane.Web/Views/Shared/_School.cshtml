@@ -18,6 +18,7 @@
 }
 <div class="school" data-school="@json" data-building="@buildingId" data-has-exam="@(exam != null ? "1" : "0")"
      style="--accent: @Model.Accent">
+    <form>@Html.AntiForgeryToken()</form>
     <div class="school-stage">
 
         <div class="sc-top">
@@ -27,6 +28,7 @@
                 <div class="sc-step" data-step="study"><span>2</span><span>STUDER</span></div>
                 <div class="sc-step" data-step="exam"><span>3</span><span>EKSAMEN</span></div>
             </div>
+            <div class="sc-money"><vc:money-tracker /></div>
         </div>
 
         @* Hub: student, bookshelf and examiner *@

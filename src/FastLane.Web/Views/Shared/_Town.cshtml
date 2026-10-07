@@ -35,12 +35,7 @@
             @if (buildingId == null)
             {
                 @* Front page: one sprite sheet per layer (body, shirt, hair, hat), animated in town.css *@
-                <div class="character">
-                    <div class="char-layer" style="background-image: url('/images/Character/body_male.png')"></div>
-                    <div class="char-layer" style="background-image: url('/images/Character/shirt_blue.png')"></div>
-                    <div class="char-layer" style="background-image: url('/images/Character/hair_male.png')"></div>
-                    <div class="char-layer" style="background-image: url('/images/Character/hat_cap.png')"></div>
-                </div>
+                <partial name="_CharacterScreen" model="(CharacterViewModel)ViewBag.Character" />
             }
             else if (result == null && ViewBag.School is SchoolContent school)
             {
@@ -60,10 +55,11 @@
                         @* After answering: show the result *@
                         <p class="question-text">@result.QuestionText</p>
                         <p class="@(result.IsCorrect ? "result-correct" : "result-wrong")">
-                            @(result.IsCorrect ? $"Correct! +{result.PointsEarned} points" : "Wrong answer")
+                            @(result.IsCorrect ? $"Correct! +{result.PointsEarned} points, +{result.MoneyEarned} gull" : "Wrong answer")
                         </p>
                         <p>Your answer: @result.ChosenOption<br />Correct answer: @result.CorrectOption</p>
                         <p class="result-explanation">@result.Explanation</p>
+                        <div class="money-slot"><vc:money-tracker from="@((int)ViewBag.MoneyFrom)" /></div>
 
                         <a asp-controller="Game" asp-action="Building" asp-route-id="@buildingId" class="pixel-btn btn-next"
                            aria-label="Next question"></a>
@@ -112,4 +108,6 @@
 <script src="~/js/road.js"></script>
 <script src="~/js/walk.js"></script>
 <script src="~/js/sky.js"></script>
+<script src="~/js/money.js"></script>
 <script src="~/js/school.js"></script>
+<script src="~/js/character.js"></script>

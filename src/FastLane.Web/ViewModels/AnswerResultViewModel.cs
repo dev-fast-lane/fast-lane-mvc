@@ -14,4 +14,6 @@ public class AnswerResultViewModel
     public string Explanation { get; set; } = string.Empty;
 
     public int PointsEarned { get; set; }
+
+    public int MoneyEarned { get; set; }
 }
